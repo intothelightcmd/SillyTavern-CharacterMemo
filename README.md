@@ -23,7 +23,9 @@ SillyTavern 화면에 띄워 두고 사용하는 캐릭터별 개인 메모장�
 
 ### Git 저장소로 설치
 
-저장소를 GitHub에 올린 뒤 SillyTavern의 `Extensions -> Install Extension`에 저장소 URL을 붙여 넣습니다.
+1. SillyTavern의 `Extensions -> Install Extension`을 엽니다.
+2. `https://github.com/intothelightcmd/SillyTavern-CharacterMemo`를 붙여 넣고 설치합니다.
+3. 이후 새 버전은 확장 관리 화면의 `Update`로 받을 수 있습니다.
 
 ### 수동 설치
 
