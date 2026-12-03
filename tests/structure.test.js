@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+
+import { THEME_VALUES } from '../index.js';
+
+const projectUrl = new URL('../', import.meta.url);
+
+test('all Character Memo selectors referenced by index.js exist in templates', async () => {
+    const [source, panel, settings] = await Promise.all([
+        readFile(new URL('index.js', projectUrl), 'utf8'),
+        readFile(new URL('panel.html', projectUrl), 'utf8'),
+        readFile(new URL('settings.html', projectUrl), 'utf8'),
+    ]);
+
+    const markup = `${panel}\n${settings}`;
+    const selectors = [...source.matchAll(/querySelector\('\#(cm-[^']+)'\)/g)].map((match) => match[1]);
+    const uniqueSelectors = [...new Set(selectors)];
+
+    for (const id of uniqueSelectors) {
+        assert.match(markup, new RegExp(`id=["']${id}["']`), `Missing template id: ${id}`);
+    }
+});
+
+test('settings and CSS cover every declared theme', async () => {
+    const [settings, css] = await Promise.all([
+        readFile(new URL('settings.html', projectUrl), 'utf8'),
+        readFile(new URL('style.css', projectUrl), 'utf8'),
+    ]);
+
+    for (const theme of THEME_VALUES) {
+        assert.match(settings, new RegExp(`value=["']${theme}["']`), `Missing theme option: ${theme}`);
+        assert.match(css, new RegExp(`data-theme=[\\"']${theme}[\\"']`), `Missing theme CSS: ${theme}`);
+    }
+});
+
+test('manifest lifecycle hook points to an exported function', async () => {
+    const [manifestText, source] = await Promise.all([
+        readFile(new URL('manifest.json', projectUrl), 'utf8'),
+        readFile(new URL('index.js', projectUrl), 'utf8'),
+    ]);
+    const manifest = JSON.parse(manifestText);
+    const hookName = manifest.hooks?.activate;
+
+    assert.equal(typeof hookName, 'string');
+    assert.match(source, new RegExp(`export\\s+function\\s+${hookName}\\s*\\(`));
+});
+
+test('typing only marks the memo dirty and never requests a settings save', async () => {
+    const source = await readFile(new URL('index.js', projectUrl), 'utf8');
+    const inputHandler = source.match(/refs\.textarea\.addEventListener\('input',[\s\S]*?\n\s*\}\);/u)?.[0];
+
+    assert.ok(inputHandler, 'Missing textarea input handler');
+    assert.match(inputHandler, /setDirty\(true\)/u);
+    assert.doesNotMatch(inputHandler, /requestSettingsSave|saveSettingsDebounced/u);
+});

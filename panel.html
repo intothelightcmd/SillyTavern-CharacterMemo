@@ -1,0 +1,46 @@
+<div id="cm-root" data-theme="st">
+  <button id="cm-launcher" class="cm-launcher" type="button" aria-label="캐릭터 메모 열기" title="캐릭터 메모">
+    <i class="fa-solid fa-note-sticky" aria-hidden="true"></i>
+  </button>
+
+  <section id="cm-panel" class="cm-panel" aria-label="캐릭터별 메모장" hidden>
+    <header id="cm-drag-handle" class="cm-header">
+      <span class="cm-header-mark" aria-hidden="true"><i class="fa-solid fa-grip-vertical"></i></span>
+      <div class="cm-title-group">
+        <div id="cm-title" class="cm-title">캐릭터 메모</div>
+        <div id="cm-caption" class="cm-caption">캐릭터를 선택해 주세요.</div>
+      </div>
+      <div class="cm-header-actions">
+        <button id="cm-copy" class="cm-icon-button" type="button" aria-label="메모 복사" title="전체 복사">
+          <i class="fa-solid fa-copy" aria-hidden="true"></i>
+        </button>
+        <button id="cm-collapse" class="cm-icon-button" type="button" aria-label="메모 접기" title="접기">
+          <i class="fa-solid fa-window-minimize" aria-hidden="true"></i>
+        </button>
+        <button id="cm-close" class="cm-icon-button" type="button" aria-label="메모 닫기" title="닫기">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <div id="cm-desktop-menu" class="cm-desktop-menu" aria-hidden="true">파일(F)&nbsp;&nbsp; 편집(E)&nbsp;&nbsp; 도움말(H)</div>
+    <div id="cm-matrix-meta" class="cm-matrix-meta" aria-hidden="true">
+      <span>LOCAL ONLY // 모델 주입 없음</span><span>NODE 01</span>
+    </div>
+    <div id="cm-editor-tabs" class="cm-editor-tabs" aria-hidden="true">
+      <span id="cm-editor-tab" class="cm-editor-tab">character-memo.md <span id="cm-dirty-dot" class="cm-dirty-dot"></span></span>
+    </div>
+    <div class="cm-prism-strip" aria-hidden="true"></div>
+
+    <div class="cm-editor-wrap">
+      <div id="cm-line-numbers" class="cm-line-numbers" aria-hidden="true">1</div>
+      <textarea id="cm-textarea" class="cm-textarea" aria-label="캐릭터별 메모 내용" spellcheck="false" placeholder="이 캐릭터에 관해 기억해둘 내용을 적어두세요..."></textarea>
+    </div>
+
+    <footer class="cm-footer">
+      <button id="cm-clear" class="cm-clear-button" type="button">비우기</button>
+      <span id="cm-status" class="cm-status" aria-live="polite">새 메모</span>
+      <button id="cm-save" class="cm-save-button" type="button">저장</button>
+    </footer>
+  </section>
+</div>

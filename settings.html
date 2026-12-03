@@ -1,0 +1,43 @@
+<div id="cm-settings" class="cm-settings">
+  <div class="inline-drawer">
+    <div class="inline-drawer-toggle inline-drawer-header">
+      <b>캐릭터 메모장</b>
+      <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+    </div>
+    <div class="inline-drawer-content">
+      <p class="cm-settings-note">메모는 모델 프롬프트에 주입되지 않으며, 같은 캐릭터 카드의 모든 채팅과 분기점에서 공유됩니다.</p>
+
+      <label for="cm-theme-select">테마</label>
+      <select id="cm-theme-select" class="text_pole">
+        <option value="st">실리태번 따라가기</option>
+        <option value="smoke">스모크 글라스</option>
+        <option value="ink">클린 잉크</option>
+        <option value="matrix">매트릭스 터미널</option>
+        <option value="cloud">클라우드</option>
+        <option value="milk">밀크 글라스</option>
+        <option value="notebook">라인 노트</option>
+        <option value="desktop">클래식 데스크톱</option>
+        <option value="typewriter">타자기</option>
+        <option value="editor">라이트 에디터</option>
+        <option value="eink">이잉크</option>
+        <option value="aqua">Y2K 아쿠아</option>
+        <option value="prism">프리즘 엣지</option>
+      </select>
+
+      <div class="cm-settings-buttons">
+        <button id="cm-reset-layout" class="menu_button" type="button">
+          <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> 위치 초기화
+        </button>
+        <button id="cm-export" class="menu_button" type="button">
+          <i class="fa-solid fa-file-export" aria-hidden="true"></i> 백업 내보내기
+        </button>
+        <button id="cm-import" class="menu_button" type="button">
+          <i class="fa-solid fa-file-import" aria-hidden="true"></i> 백업 불러오기
+        </button>
+        <input id="cm-import-file" type="file" accept="application/json,.json" hidden />
+      </div>
+
+      <p class="cm-settings-hint">단축키: Ctrl+Shift+M 열기/닫기 · Ctrl+S 저장 · Esc 닫기</p>
+    </div>
+  </div>
+</div>
