@@ -1,5 +1,5 @@
 {
-  "display_name": "Character Memo",
+  "display_name": "🗃️ CHARPAD",
   "loading_order": 50,
   "requires": [],
   "optional": [],
@@ -7,7 +7,7 @@
   "js": "index.js",
   "css": "style.css",
   "author": "Eugene Bae",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "homePage": "https://github.com/intothelightcmd/SillyTavern-CharacterMemo",
   "auto_update": false,
   "minimum_client_version": "1.12.0",

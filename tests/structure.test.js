@@ -6,7 +6,7 @@ import { THEME_VALUES } from '../index.js';
 
 const projectUrl = new URL('../', import.meta.url);
 
-test('all Character Memo selectors referenced by index.js exist in templates', async () => {
+test('all CHARPAD selectors referenced by index.js exist in templates', async () => {
     const [source, panel, settings] = await Promise.all([
         readFile(new URL('index.js', projectUrl), 'utf8'),
         readFile(new URL('panel.html', projectUrl), 'utf8'),

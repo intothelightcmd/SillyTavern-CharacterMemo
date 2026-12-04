@@ -186,10 +186,10 @@ function requestSettingsSave() {
     try {
         const result = getLiveContext()?.saveSettingsDebounced?.();
         if (result && typeof result.catch === 'function') {
-            result.catch(() => notify('error', '캐릭터 메모 설정을 저장하지 못했습니다.'));
+            result.catch(() => notify('error', 'CHARPAD 설정을 저장하지 못했습니다.'));
         }
     } catch {
-        notify('error', '캐릭터 메모 설정을 저장하지 못했습니다.');
+        notify('error', 'CHARPAD 설정을 저장하지 못했습니다.');
     }
 }
 
@@ -254,7 +254,7 @@ async function mountUi() {
     };
 
     if (!refs.root || !refs.panel || !refs.launcher || !refs.textarea) {
-        throw new Error('캐릭터 메모 UI를 만들지 못했습니다.');
+        throw new Error('CHARPAD UI를 만들지 못했습니다.');
     }
 }
 
@@ -318,7 +318,7 @@ function loadIdentity(identity) {
     refs.dirtyDot.classList.remove('is-active');
 
     if (!identity) {
-        refs.title.textContent = '캐릭터 메모';
+        refs.title.textContent = 'CHARPAD';
         refs.caption.textContent = '개별 캐릭터 채팅을 선택해 주세요.';
         refs.textarea.value = '';
         refs.textarea.placeholder = '그룹 채팅과 캐릭터 미선택 화면에서는 메모를 사용할 수 없습니다.';
@@ -331,7 +331,7 @@ function loadIdentity(identity) {
 
     const note = settings.notes[identity.key];
     refs.title.textContent = `${identity.name} 메모`;
-    refs.caption.textContent = '같은 캐릭터 카드의 모든 채팅과 분기점에서 공유';
+    refs.caption.textContent = '';
     refs.textarea.placeholder = `${identity.name}에 관해 기억해둘 내용을 적어두세요...`;
     refs.textarea.value = note?.text ?? '';
     refs.status.textContent = note?.updatedAt ? `저장됨 · ${formatSavedTime(note.updatedAt)}` : '새 메모';
@@ -365,7 +365,7 @@ function persistCurrentNote({ showToast = true } = {}) {
     requestSettingsSave();
 
     if (showToast) {
-        notify('success', '캐릭터 메모를 저장했습니다.');
+        notify('success', '메모를 저장했습니다.');
     }
     return true;
 }
@@ -568,7 +568,7 @@ function exportBackup() {
     anchor.click();
     anchor.remove();
     URL.revokeObjectURL(url);
-    notify('success', '캐릭터 메모 백업을 내보냈습니다.');
+    notify('success', 'CHARPAD 백업을 내보냈습니다.');
 }
 
 async function importBackup(file) {
@@ -856,8 +856,8 @@ export function onActivate() {
 
     const start = () => {
         void init().catch((error) => {
-            notify('error', '캐릭터 메모장을 시작하지 못했습니다.');
-            globalThis.console?.error?.('[Character Memo] initialization failed', error);
+            notify('error', 'CHARPAD를 시작하지 못했습니다.');
+            globalThis.console?.error?.('[CHARPAD] initialization failed', error);
         });
     };
 

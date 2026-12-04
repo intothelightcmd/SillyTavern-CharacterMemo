@@ -130,6 +130,10 @@
     text-overflow: ellipsis;
 }
 
+#cm-root .cm-caption:empty {
+    display: none;
+}
+
 #cm-root .cm-header-actions {
     flex: 0 0 auto;
     display: flex;
@@ -795,15 +799,23 @@
 }
 
 .cm-settings .cm-settings-buttons {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 6px;
-    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
 }
 
-.cm-settings .cm-settings-buttons .menu_button {
-    min-height: 38px;
-    white-space: normal;
+.cm-settings .cm-settings-buttons .cm-settings-action {
+    flex: 1 1 140px;
+    width: auto !important;
+    min-width: 0;
+    min-height: 36px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding-inline: 10px !important;
+    white-space: nowrap !important;
 }
 
 @media (max-width: 700px) {

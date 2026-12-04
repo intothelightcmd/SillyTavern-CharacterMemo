@@ -1,7 +1,7 @@
 <div id="cm-settings" class="cm-settings">
   <div class="inline-drawer">
     <div class="inline-drawer-toggle inline-drawer-header">
-      <b>캐릭터 메모장</b>
+      <b>🗃️ CHARPAD</b>
       <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
     </div>
     <div class="inline-drawer-content">
@@ -25,14 +25,14 @@
       </select>
 
       <div class="cm-settings-buttons">
-        <button id="cm-reset-layout" class="menu_button" type="button">
-          <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> 위치 초기화
+        <button id="cm-reset-layout" class="menu_button cm-settings-action" type="button">
+          <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i><span>배치 초기화</span>
         </button>
-        <button id="cm-export" class="menu_button" type="button">
-          <i class="fa-solid fa-file-export" aria-hidden="true"></i> 백업 내보내기
+        <button id="cm-export" class="menu_button cm-settings-action" type="button">
+          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span>백업 저장</span>
         </button>
-        <button id="cm-import" class="menu_button" type="button">
-          <i class="fa-solid fa-file-import" aria-hidden="true"></i> 백업 불러오기
+        <button id="cm-import" class="menu_button cm-settings-action" type="button">
+          <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i><span>백업 복원</span>
         </button>
         <input id="cm-import-file" type="file" accept="application/json,.json" hidden />
       </div>
