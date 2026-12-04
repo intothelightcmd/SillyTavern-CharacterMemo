@@ -54,3 +54,13 @@ test('typing only marks the memo dirty and never requests a settings save', asyn
     assert.match(inputHandler, /setDirty\(true\)/u);
     assert.doesNotMatch(inputHandler, /requestSettingsSave|saveSettingsDebounced/u);
 });
+
+test('dragging uses compositor transforms without measuring layout on pointer moves', async () => {
+    const source = await readFile(new URL('index.js', projectUrl), 'utf8');
+    const dragSection = source.match(/function updateDragTarget[\s\S]*?function bindUiEvents/u)?.[0];
+
+    assert.ok(dragSection, 'Missing drag implementation');
+    assert.match(dragSection, /requestAnimationFrame/u);
+    assert.match(dragSection, /translate3d/u);
+    assert.doesNotMatch(dragSection, /pointermove[\s\S]{0,1000}offset(?:Width|Height)/u);
+});

@@ -605,10 +605,9 @@ async function importBackup(file) {
     notify('success', `${count}개 캐릭터의 메모를 불러왔습니다.`);
 }
 
-function persistPanelPosition() {
-    const rect = refs.panel.getBoundingClientRect();
-    settings.layout.panel.left = Math.round(rect.left);
-    settings.layout.panel.top = Math.round(rect.top);
+function persistPanelPosition(left, top) {
+    settings.layout.panel.left = Math.round(left);
+    settings.layout.panel.top = Math.round(top);
     requestSettingsSave();
 }
 
@@ -619,11 +618,53 @@ function persistPanelSize() {
     requestSettingsSave();
 }
 
-function persistLauncherPosition() {
-    const rect = refs.launcher.getBoundingClientRect();
-    settings.layout.launcher.left = Math.round(rect.left);
-    settings.layout.launcher.top = Math.round(rect.top);
+function persistLauncherPosition(left, top) {
+    settings.layout.launcher.left = Math.round(left);
+    settings.layout.launcher.top = Math.round(top);
     requestSettingsSave();
+}
+
+function updateDragTarget(drag, event, element) {
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+    const maxLeft = Math.max(8, window.innerWidth - drag.width - 8);
+    const maxTop = Math.max(8, window.innerHeight - drag.height - 8);
+
+    drag.targetLeft = Math.min(maxLeft, Math.max(8, drag.left + dx));
+    drag.targetTop = Math.min(maxTop, Math.max(8, drag.top + dy));
+    if (Math.abs(dx) + Math.abs(dy) > 3) {
+        drag.moved = true;
+    }
+
+    if (drag.frameId !== null) {
+        return;
+    }
+
+    drag.frameId = requestAnimationFrame(() => {
+        drag.frameId = null;
+        const translateX = drag.targetLeft - drag.left;
+        const translateY = drag.targetTop - drag.top;
+        element.style.transform = `translate3d(${translateX}px, ${translateY}px, 0)`;
+    });
+}
+
+function finishDrag(element, drag, { clearBottom = false } = {}) {
+    if (drag.frameId !== null) {
+        cancelAnimationFrame(drag.frameId);
+    }
+
+    element.style.transform = '';
+    element.classList.remove('is-dragging');
+    if (!drag.moved) {
+        return;
+    }
+
+    element.style.left = `${drag.targetLeft}px`;
+    element.style.top = `${drag.targetTop}px`;
+    element.style.right = 'auto';
+    if (clearBottom) {
+        element.style.bottom = 'auto';
+    }
 }
 
 function bindDragging() {
@@ -638,8 +679,14 @@ function bindDragging() {
             startY: event.clientY,
             left: rect.left,
             top: rect.top,
+            width: rect.width,
+            height: rect.height,
+            targetLeft: rect.left,
+            targetTop: rect.top,
+            frameId: null,
             moved: false,
         };
+        refs.panel.classList.add('is-dragging');
         refs.dragHandle.setPointerCapture(event.pointerId);
     });
 
@@ -647,24 +694,20 @@ function bindDragging() {
         if (!panelDrag || event.pointerId !== panelDrag.pointerId) {
             return;
         }
-        const dx = event.clientX - panelDrag.startX;
-        const dy = event.clientY - panelDrag.startY;
-        if (Math.abs(dx) + Math.abs(dy) > 3) {
-            panelDrag.moved = true;
-        }
-        const maxLeft = Math.max(8, window.innerWidth - refs.panel.offsetWidth - 8);
-        const maxTop = Math.max(8, window.innerHeight - refs.panel.offsetHeight - 8);
-        refs.panel.style.left = `${Math.min(maxLeft, Math.max(8, panelDrag.left + dx))}px`;
-        refs.panel.style.top = `${Math.min(maxTop, Math.max(8, panelDrag.top + dy))}px`;
-        refs.panel.style.right = 'auto';
+        updateDragTarget(panelDrag, event, refs.panel);
     });
 
     const finishPanelDrag = (event) => {
         if (!panelDrag || event.pointerId !== panelDrag.pointerId) {
             return;
         }
-        if (panelDrag.moved) {
-            persistPanelPosition();
+        const completedDrag = panelDrag;
+        if (event.type === 'pointerup') {
+            updateDragTarget(completedDrag, event, refs.panel);
+        }
+        finishDrag(refs.panel, completedDrag);
+        if (completedDrag.moved) {
+            persistPanelPosition(completedDrag.targetLeft, completedDrag.targetTop);
         }
         panelDrag = null;
     };
@@ -682,8 +725,14 @@ function bindDragging() {
             startY: event.clientY,
             left: rect.left,
             top: rect.top,
+            width: rect.width,
+            height: rect.height,
+            targetLeft: rect.left,
+            targetTop: rect.top,
+            frameId: null,
             moved: false,
         };
+        refs.launcher.classList.add('is-dragging');
         refs.launcher.setPointerCapture(event.pointerId);
     });
 
@@ -691,26 +740,21 @@ function bindDragging() {
         if (!launcherDrag || event.pointerId !== launcherDrag.pointerId) {
             return;
         }
-        const dx = event.clientX - launcherDrag.startX;
-        const dy = event.clientY - launcherDrag.startY;
-        if (Math.abs(dx) + Math.abs(dy) > 3) {
-            launcherDrag.moved = true;
-        }
-        const maxLeft = Math.max(8, window.innerWidth - refs.launcher.offsetWidth - 8);
-        const maxTop = Math.max(8, window.innerHeight - refs.launcher.offsetHeight - 8);
-        refs.launcher.style.left = `${Math.min(maxLeft, Math.max(8, launcherDrag.left + dx))}px`;
-        refs.launcher.style.top = `${Math.min(maxTop, Math.max(8, launcherDrag.top + dy))}px`;
-        refs.launcher.style.right = 'auto';
-        refs.launcher.style.bottom = 'auto';
+        updateDragTarget(launcherDrag, event, refs.launcher);
     });
 
     const finishLauncherDrag = (event) => {
         if (!launcherDrag || event.pointerId !== launcherDrag.pointerId) {
             return;
         }
-        suppressLauncherClick = launcherDrag.moved;
-        if (launcherDrag.moved) {
-            persistLauncherPosition();
+        const completedDrag = launcherDrag;
+        if (event.type === 'pointerup') {
+            updateDragTarget(completedDrag, event, refs.launcher);
+        }
+        suppressLauncherClick = completedDrag.moved;
+        finishDrag(refs.launcher, completedDrag, { clearBottom: true });
+        if (completedDrag.moved) {
+            persistLauncherPosition(completedDrag.targetLeft, completedDrag.targetTop);
         }
         launcherDrag = null;
     };

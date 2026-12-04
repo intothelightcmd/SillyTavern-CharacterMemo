@@ -70,6 +70,18 @@
     font-family: var(--cm-font);
 }
 
+#cm-root .cm-panel.is-dragging,
+#cm-root .cm-launcher.is-dragging {
+    will-change: transform;
+    transition: none !important;
+    user-select: none;
+}
+
+#cm-root .cm-panel.is-dragging .cm-header,
+#cm-root .cm-launcher.is-dragging {
+    cursor: grabbing;
+}
+
 #cm-root .cm-panel.is-collapsed {
     height: auto !important;
     min-height: 0;
