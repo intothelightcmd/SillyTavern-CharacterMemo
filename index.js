@@ -627,38 +627,25 @@ function persistLauncherPosition(left, top) {
 function updateDragTarget(drag, event, element) {
     const dx = event.clientX - drag.startX;
     const dy = event.clientY - drag.startY;
-    const maxLeft = Math.max(8, window.innerWidth - drag.width - 8);
-    const maxTop = Math.max(8, window.innerHeight - drag.height - 8);
-
-    drag.targetLeft = Math.min(maxLeft, Math.max(8, drag.left + dx));
-    drag.targetTop = Math.min(maxTop, Math.max(8, drag.top + dy));
+    drag.targetLeft = drag.left + dx;
+    drag.targetTop = drag.top + dy;
     if (Math.abs(dx) + Math.abs(dy) > 3) {
         drag.moved = true;
     }
-
-    if (drag.frameId !== null) {
-        return;
-    }
-
-    drag.frameId = requestAnimationFrame(() => {
-        drag.frameId = null;
-        const translateX = drag.targetLeft - drag.left;
-        const translateY = drag.targetTop - drag.top;
-        element.style.transform = `translate3d(${translateX}px, ${translateY}px, 0)`;
-    });
+    element.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
 }
 
 function finishDrag(element, drag, { clearBottom = false } = {}) {
-    if (drag.frameId !== null) {
-        cancelAnimationFrame(drag.frameId);
-    }
-
     element.style.transform = '';
     element.classList.remove('is-dragging');
     if (!drag.moved) {
         return;
     }
 
+    const maxLeft = Math.max(8, window.innerWidth - drag.width - 8);
+    const maxTop = Math.max(8, window.innerHeight - drag.height - 8);
+    drag.targetLeft = Math.min(maxLeft, Math.max(8, drag.targetLeft));
+    drag.targetTop = Math.min(maxTop, Math.max(8, drag.targetTop));
     element.style.left = `${drag.targetLeft}px`;
     element.style.top = `${drag.targetTop}px`;
     element.style.right = 'auto';
@@ -683,7 +670,6 @@ function bindDragging() {
             height: rect.height,
             targetLeft: rect.left,
             targetTop: rect.top,
-            frameId: null,
             moved: false,
         };
         refs.panel.classList.add('is-dragging');
@@ -729,7 +715,6 @@ function bindDragging() {
             height: rect.height,
             targetLeft: rect.left,
             targetTop: rect.top,
-            frameId: null,
             moved: false,
         };
         refs.launcher.classList.add('is-dragging');

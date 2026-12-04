@@ -70,9 +70,13 @@
     font-family: var(--cm-font);
 }
 
+#cm-root .cm-panel,
+#cm-root .cm-launcher {
+    will-change: transform;
+}
+
 #cm-root .cm-panel.is-dragging,
 #cm-root .cm-launcher.is-dragging {
-    will-change: transform;
     transition: none !important;
     user-select: none;
 }
