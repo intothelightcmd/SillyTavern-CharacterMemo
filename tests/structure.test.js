@@ -64,3 +64,11 @@ test('dragging uses immediate compositor transforms without per-move layout work
     assert.doesNotMatch(dragSection, /requestAnimationFrame|cancelAnimationFrame/u);
     assert.doesNotMatch(dragSection, /pointermove[\s\S]{0,1000}offset(?:Width|Height)/u);
 });
+
+test('launcher has no shadow and panel shadows are suppressed only while dragging', async () => {
+    const css = await readFile(new URL('style.css', projectUrl), 'utf8');
+
+    assert.match(css, /\.cm-launcher\s*\{[\s\S]*?box-shadow:\s*none\s*!important;/u);
+    assert.match(css, /\.cm-panel\.is-dragging\s*\{[\s\S]*?box-shadow:\s*none\s*!important;/u);
+    assert.match(css, /\.cm-panel\s*\{[\s\S]*?box-shadow:\s*var\(--cm-shadow\);/u);
+});
