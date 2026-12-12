@@ -1831,11 +1831,11 @@
 
 /* Rowdyruff Boys trouble file */
 #cm-root[data-theme="rowdyruff"] {
-    --cm-bg: #eee9dc;
+    --cm-bg: #222326;
     --cm-bar: #111214;
-    --cm-editor: #f3eee2;
-    --cm-text: #202124;
-    --cm-muted: #6b6861;
+    --cm-editor: #27282c;
+    --cm-text: #f0f0ec;
+    --cm-muted: #a8a8a4;
     --cm-border: #08090a;
     --cm-accent: #b92f35;
     --cm-accent-text: #ffffff;
@@ -1854,17 +1854,17 @@
 
 #cm-root[data-theme="rowdyruff"] .cm-header {
     min-height: 70px;
-    border-bottom: 8px solid transparent;
-    border-image: linear-gradient(90deg, #b92f35 0 31%, #08090a 31% 34%, #3569b8 34% 65%, #08090a 65% 68%, #3d9850 68%) 1;
-    background: #111214;
+    border-bottom: 4px solid #08090a;
+    background:
+        linear-gradient(118deg, #a9252c 0 22%, #111214 22% 51%, #315d9f 51% 74%, #317a41 74%);
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-header-mark {
     width: 54px;
     height: 46px;
-    border: 0;
-    background: transparent;
-    clip-path: none;
+    border: 3px solid #08090a;
+    background: #e7e6df;
+    clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-header-mark .cm-theme-symbol {
@@ -1879,10 +1879,6 @@
     letter-spacing: 0.06em;
 }
 
-#cm-root[data-theme="rowdyruff"] .cm-title {
-    text-shadow: 2px 2px 0 #08090a;
-}
-
 #cm-root[data-theme="rowdyruff"] .cm-icon-button {
     border-radius: 0;
 }
@@ -1894,41 +1890,22 @@
 
 #cm-root[data-theme="rowdyruff"] .cm-theme-meta-row {
     color: #f1f0e9;
-    border-bottom: 1px solid #3d3e42;
-    background: #191a1c;
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, #b92f35 0 33%, #3569b8 33% 66%, #3d9850 66%) 1;
+    background: #0d0e10;
     font-weight: 900;
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-prism-strip {
     display: block;
-    height: 7px;
-    background: linear-gradient(125deg, #b92f35 0 31%, #08090a 31% 35%, #3569b8 35% 64%, #08090a 64% 68%, #3d9850 68%);
-}
-
-#cm-root[data-theme="rowdyruff"] .cm-editor-wrap {
-    position: relative;
-}
-
-#cm-root[data-theme="rowdyruff"] .cm-editor-wrap::after {
-    position: absolute;
-    z-index: 2;
-    right: -11px;
-    bottom: -17px;
-    width: 126px;
-    height: 205px;
-    background: linear-gradient(90deg, #b92f35 0 31%, #3569b8 31% 65%, #3d9850 65%);
-    clip-path: polygon(42% 0, 100% 0, 66% 38%, 94% 38%, 18% 100%, 38% 57%, 0 57%);
-    content: "";
-    opacity: 0.13;
-    pointer-events: none;
+    height: 10px;
+    background: linear-gradient(110deg, #b92f35 0 34%, #0d0e10 34% 37%, #3569b8 37% 67%, #0d0e10 67% 70%, #3d9850 70%);
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-textarea {
-    position: relative;
-    z-index: 1;
+    color: #202124 !important;
     background:
-        linear-gradient(125deg, transparent 0 15%, rgb(185 47 53 / 13%) 15% 17%, transparent 17% 48%, rgb(53 105 184 / 12%) 48% 50%, transparent 50% 78%, rgb(61 152 80 / 11%) 78% 80%, transparent 80%),
-        repeating-linear-gradient(0deg, transparent 0 27px, rgb(32 33 36 / 7%) 27px 28px),
+        linear-gradient(125deg, transparent 0 15%, rgb(185 47 53 / 12%) 15% 19%, transparent 19% 48%, rgb(53 105 184 / 11%) 48% 52%, transparent 52% 78%, rgb(61 152 80 / 10%) 78% 82%, transparent 82%),
         #f3eee2 !important;
     font-family: "Arial Narrow", Arial, sans-serif !important;
     letter-spacing: 0.025em;
@@ -1954,14 +1931,6 @@
 #cm-root[data-theme="rowdyruff"] .cm-clear-button {
     border: 2px solid #d8d8d3;
     color: #d8d8d3;
-}
-
-#cm-root[data-theme="rowdyruff"] .cm-status {
-    color: #bdbdb7;
-}
-
-#cm-root[data-theme="rowdyruff"] .cm-status.is-dirty {
-    color: #ef565d;
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-launcher {

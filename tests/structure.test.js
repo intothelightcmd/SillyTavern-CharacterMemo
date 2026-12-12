@@ -126,15 +126,15 @@ test('mockup-restored themes keep their defining artwork and Umbrella label', as
     assert.match(css, /data-theme="biohazard"\] \.cm-launcher\s*\{[^}]*border-radius:\s*0/u);
 });
 
-test('Rowdyruff keeps a charcoal header and static lightning artwork', async () => {
+test('Rowdyruff restores its original shell and changes only the writing surface', async () => {
     const css = await readFile(new URL('style.css', projectUrl), 'utf8');
 
-    assert.match(css, /data-theme="rowdyruff"\] \.cm-header\s*\{[^}]*background:\s*#111214/u);
-    assert.match(css, /data-theme="rowdyruff"\] \.cm-editor-wrap::after\s*\{[^}]*clip-path:\s*polygon/u);
-    assert.match(css, /data-theme="rowdyruff"\]\s*\{[^}]*--cm-editor:\s*#f3eee2/u);
-    assert.match(css, /data-theme="rowdyruff"\]\s*\{[^}]*--cm-text:\s*#202124/u);
+    assert.match(css, /data-theme="rowdyruff"\] \.cm-header\s*\{[^}]*linear-gradient\(118deg/u);
+    assert.match(css, /data-theme="rowdyruff"\] \.cm-header-mark\s*\{[^}]*background:\s*#e7e6df/u);
     assert.match(css, /data-theme="rowdyruff"\] \.cm-textarea\s*\{[^}]*#f3eee2 !important/u);
-    assert.doesNotMatch(css, /data-theme="rowdyruff"\] \.cm-header\s*\{[^}]*linear-gradient\(118deg/u);
+    assert.match(css, /data-theme="rowdyruff"\] \.cm-textarea\s*\{[^}]*color:\s*#202124 !important/u);
+    assert.doesNotMatch(css, /data-theme="rowdyruff"\] \.cm-editor-wrap::after/u);
+    assert.doesNotMatch(css, /data-theme="rowdyruff"\] \.cm-title\s*\{[^}]*text-shadow/u);
 });
 
 test('settings drawer leaves its collapsed display state to SillyTavern', async () => {
