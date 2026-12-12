@@ -126,6 +126,14 @@ test('mockup-restored themes keep their defining artwork and Umbrella label', as
     assert.match(css, /data-theme="biohazard"\] \.cm-launcher\s*\{[^}]*border-radius:\s*0/u);
 });
 
+test('Rowdyruff keeps a charcoal header and static lightning artwork', async () => {
+    const css = await readFile(new URL('style.css', projectUrl), 'utf8');
+
+    assert.match(css, /data-theme="rowdyruff"\] \.cm-header\s*\{[^}]*background:\s*#111214/u);
+    assert.match(css, /data-theme="rowdyruff"\] \.cm-editor-wrap::after\s*\{[^}]*clip-path:\s*polygon/u);
+    assert.doesNotMatch(css, /data-theme="rowdyruff"\] \.cm-header\s*\{[^}]*linear-gradient\(118deg/u);
+});
+
 test('settings drawer leaves its collapsed display state to SillyTavern', async () => {
     const [settings, css] = await Promise.all([
         readFile(new URL('settings.html', projectUrl), 'utf8'),
