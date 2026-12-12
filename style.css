@@ -125,14 +125,6 @@
     color: var(--cm-muted);
 }
 
-#cm-root .cm-svg-defs {
-    position: absolute;
-    width: 0;
-    height: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
 #cm-root .cm-theme-symbol {
     display: none;
     width: 30px;

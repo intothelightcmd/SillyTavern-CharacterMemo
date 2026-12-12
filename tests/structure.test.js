@@ -61,6 +61,20 @@ test('theme catalogue groups all 21 themes and special themes have local artwork
     assert.doesNotMatch(panel, /(?:src|href)=["']https?:/u);
 });
 
+test('vector theme artwork is embedded directly without SVG use references', async () => {
+    const panel = await readFile(new URL('panel.html', projectUrl), 'utf8');
+    const vectorThemes = ['gryffindor', 'slytherin', 'ravenclaw', 'hufflepuff', 'darkmark', 'shield'];
+
+    assert.doesNotMatch(panel, /<use\b/u);
+    for (const theme of vectorThemes) {
+        assert.match(
+            panel,
+            new RegExp(`<svg class=["']cm-theme-symbol cm-symbol-${theme}["'][^>]*viewBox=["']0 0 100 100["'][^>]*><path`),
+            `Artwork is not embedded for ${theme}`,
+        );
+    }
+});
+
 test('settings drawer leaves its collapsed display state to SillyTavern', async () => {
     const [settings, css] = await Promise.all([
         readFile(new URL('settings.html', projectUrl), 'utf8'),
