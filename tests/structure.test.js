@@ -131,6 +131,9 @@ test('Rowdyruff keeps a charcoal header and static lightning artwork', async () 
 
     assert.match(css, /data-theme="rowdyruff"\] \.cm-header\s*\{[^}]*background:\s*#111214/u);
     assert.match(css, /data-theme="rowdyruff"\] \.cm-editor-wrap::after\s*\{[^}]*clip-path:\s*polygon/u);
+    assert.match(css, /data-theme="rowdyruff"\]\s*\{[^}]*--cm-editor:\s*#f3eee2/u);
+    assert.match(css, /data-theme="rowdyruff"\]\s*\{[^}]*--cm-text:\s*#202124/u);
+    assert.match(css, /data-theme="rowdyruff"\] \.cm-textarea\s*\{[^}]*#f3eee2 !important/u);
     assert.doesNotMatch(css, /data-theme="rowdyruff"\] \.cm-header\s*\{[^}]*linear-gradient\(118deg/u);
 });
 
