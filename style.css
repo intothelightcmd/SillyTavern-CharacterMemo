@@ -161,6 +161,22 @@
     stroke-linejoin: round;
 }
 
+#cm-root .cm-icon-accent-a {
+    fill: var(--cm-icon-accent-a, currentColor);
+}
+
+#cm-root .cm-icon-accent-b {
+    fill: var(--cm-icon-accent-b, currentColor);
+}
+
+#cm-root .cm-icon-accent-c {
+    fill: var(--cm-icon-accent-c, currentColor);
+}
+
+#cm-root .cm-icon-highlight {
+    fill: var(--cm-icon-highlight, #ffffff);
+}
+
 #cm-root .cm-theme-meta,
 #cm-root .cm-theme-meta-row {
     display: none;
@@ -198,7 +214,18 @@
     [data-theme="darkmark"],
     [data-theme="riddle"],
     [data-theme="shield"],
-    [data-theme="nightcity"]
+    [data-theme="nightcity"],
+    [data-theme="powerpuff"],
+    [data-theme="rowdyruff"],
+    [data-theme="sims"],
+    [data-theme="pixel"],
+    [data-theme="modernwarfare"],
+    [data-theme="hydra"],
+    [data-theme="biohazard"],
+    [data-theme="halflife"],
+    [data-theme="fallout"],
+    [data-theme="deadspace"],
+    [data-theme="intothelight"]
 ) .cm-default-launcher-icon,
 #cm-root:is(
     [data-theme="gryffindor"],
@@ -208,7 +235,18 @@
     [data-theme="darkmark"],
     [data-theme="riddle"],
     [data-theme="shield"],
-    [data-theme="nightcity"]
+    [data-theme="nightcity"],
+    [data-theme="powerpuff"],
+    [data-theme="rowdyruff"],
+    [data-theme="sims"],
+    [data-theme="pixel"],
+    [data-theme="modernwarfare"],
+    [data-theme="hydra"],
+    [data-theme="biohazard"],
+    [data-theme="halflife"],
+    [data-theme="fallout"],
+    [data-theme="deadspace"],
+    [data-theme="intothelight"]
 ) .cm-default-header-icon {
     display: none;
 }
@@ -221,7 +259,18 @@
     [data-theme="darkmark"],
     [data-theme="riddle"],
     [data-theme="shield"],
-    [data-theme="nightcity"]
+    [data-theme="nightcity"],
+    [data-theme="powerpuff"],
+    [data-theme="rowdyruff"],
+    [data-theme="sims"],
+    [data-theme="pixel"],
+    [data-theme="modernwarfare"],
+    [data-theme="hydra"],
+    [data-theme="biohazard"],
+    [data-theme="halflife"],
+    [data-theme="fallout"],
+    [data-theme="deadspace"],
+    [data-theme="intothelight"]
 ) .cm-theme-meta {
     display: block;
 }
@@ -233,7 +282,18 @@
 #cm-root[data-theme="darkmark"] .cm-symbol-darkmark,
 #cm-root[data-theme="riddle"] .cm-symbol-riddle,
 #cm-root[data-theme="shield"] .cm-symbol-shield,
-#cm-root[data-theme="nightcity"] .cm-symbol-nightcity {
+#cm-root[data-theme="nightcity"] .cm-symbol-nightcity,
+#cm-root[data-theme="powerpuff"] .cm-symbol-powerpuff,
+#cm-root[data-theme="rowdyruff"] .cm-symbol-rowdyruff,
+#cm-root[data-theme="sims"] .cm-symbol-sims,
+#cm-root[data-theme="pixel"] .cm-symbol-pixel,
+#cm-root[data-theme="modernwarfare"] .cm-symbol-modernwarfare,
+#cm-root[data-theme="hydra"] .cm-symbol-hydra,
+#cm-root[data-theme="biohazard"] .cm-symbol-biohazard,
+#cm-root[data-theme="halflife"] .cm-symbol-halflife,
+#cm-root[data-theme="fallout"] .cm-symbol-fallout,
+#cm-root[data-theme="deadspace"] .cm-symbol-deadspace,
+#cm-root[data-theme="intothelight"] .cm-symbol-intothelight {
     display: block;
 }
 
@@ -244,7 +304,18 @@
 #cm-root[data-theme="darkmark"] .cm-meta-darkmark,
 #cm-root[data-theme="riddle"] .cm-meta-riddle,
 #cm-root[data-theme="shield"] .cm-meta-shield,
-#cm-root[data-theme="nightcity"] .cm-meta-nightcity {
+#cm-root[data-theme="nightcity"] .cm-meta-nightcity,
+#cm-root[data-theme="powerpuff"] .cm-meta-powerpuff,
+#cm-root[data-theme="rowdyruff"] .cm-meta-rowdyruff,
+#cm-root[data-theme="sims"] .cm-meta-sims,
+#cm-root[data-theme="pixel"] .cm-meta-pixel,
+#cm-root[data-theme="modernwarfare"] .cm-meta-modernwarfare,
+#cm-root[data-theme="hydra"] .cm-meta-hydra,
+#cm-root[data-theme="biohazard"] .cm-meta-biohazard,
+#cm-root[data-theme="halflife"] .cm-meta-halflife,
+#cm-root[data-theme="fallout"] .cm-meta-fallout,
+#cm-root[data-theme="deadspace"] .cm-meta-deadspace,
+#cm-root[data-theme="intothelight"] .cm-meta-intothelight {
     display: flex;
 }
 
@@ -1632,6 +1703,1135 @@
 #cm-root[data-theme="nightcity"] .cm-launcher .cm-theme-symbol {
     font-size: 12px;
     letter-spacing: -0.03em;
+}
+
+/* Powerpuff Girls hero hotline */
+#cm-root[data-theme="powerpuff"] {
+    --cm-bg: #ffffff;
+    --cm-bar: #ffffff;
+    --cm-editor: #fffefe;
+    --cm-text: #171719;
+    --cm-muted: #5e5e64;
+    --cm-border: #151517;
+    --cm-accent: #ef6f9c;
+    --cm-accent-text: #111113;
+    --cm-danger: #db315f;
+    --cm-radius: 18px;
+    --cm-font: "Arial Rounded MT Bold", Arial, sans-serif;
+    --cm-shadow: 0 22px 0 rgb(17 17 19 / 13%), 0 30px 58px rgb(0 0 0 / 25%);
+    --cm-icon-color: #111113;
+    --cm-icon-cut: #ffffff;
+    --cm-icon-accent-a: #ef6f9c;
+    --cm-icon-accent-b: #65bfea;
+    --cm-icon-accent-c: #79c969;
+    --cm-icon-highlight: #ffffff;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-panel {
+    border-width: 3px;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-header {
+    min-height: 66px;
+    border-bottom: 3px solid #151517;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-header-mark {
+    width: 46px;
+    height: 46px;
+    border: 3px solid #151517;
+    border-radius: 50%;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-header-mark .cm-theme-symbol {
+    width: 40px;
+    height: 40px;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-title {
+    color: #171719;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-caption,
+#cm-root[data-theme="powerpuff"] .cm-icon-button {
+    color: #303035;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-icon-button {
+    border: 2px solid #151517;
+    border-radius: 50%;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-icon-button:hover {
+    color: #111113;
+    background: #8dd4f0;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-theme-meta-row {
+    color: #151517;
+    border-bottom: 2px solid #151517;
+    background: #ffffff;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-prism-strip {
+    display: block;
+    height: 8px;
+    background: linear-gradient(90deg, #ef6f9c 0 33.333%, #65bfea 33.333% 66.666%, #79c969 66.666%);
+}
+
+#cm-root[data-theme="powerpuff"] .cm-textarea {
+    background:
+        radial-gradient(circle at 17px 17px, rgb(20 20 22 / 5%) 0 1px, transparent 1.5px),
+        #fffefe !important;
+    background-size: 34px 34px, auto !important;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-footer {
+    border-top: 3px solid #151517;
+    background: #ffffff;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-clear-button,
+#cm-root[data-theme="powerpuff"] .cm-save-button {
+    border: 2px solid #151517;
+    border-radius: 18px;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-save-button {
+    color: #111113;
+    background: #ef6f9c;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-launcher {
+    border: 3px solid #151517;
+    color: #111113;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+#cm-root[data-theme="powerpuff"] .cm-launcher .cm-theme-symbol {
+    width: 42px;
+    height: 42px;
+}
+
+/* Rowdyruff Boys trouble file */
+#cm-root[data-theme="rowdyruff"] {
+    --cm-bg: #242528;
+    --cm-bar: #111214;
+    --cm-editor: #242528;
+    --cm-text: #f0f0ec;
+    --cm-muted: #a8a8a4;
+    --cm-border: #08090a;
+    --cm-accent: #b92f35;
+    --cm-accent-text: #ffffff;
+    --cm-danger: #ef565d;
+    --cm-radius: 2px;
+    --cm-font: Impact, "Arial Narrow", Arial, sans-serif;
+    --cm-shadow: 10px 12px 0 rgb(0 0 0 / 38%), 0 26px 58px rgb(0 0 0 / 48%);
+    --cm-icon-accent-a: #b92f35;
+    --cm-icon-accent-b: #3569b8;
+    --cm-icon-accent-c: #3d9850;
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-panel {
+    border-width: 3px;
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-header {
+    min-height: 66px;
+    border-bottom: 2px solid #08090a;
+    background:
+        linear-gradient(118deg, rgb(185 47 53 / 35%) 0 24%, transparent 24% 71%, rgb(53 105 184 / 28%) 71%),
+        #111214;
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-header-mark {
+    width: 48px;
+    height: 42px;
+    border: 2px solid #d7d7d2;
+    background: #1d1e21;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-header-mark .cm-theme-symbol {
+    width: 42px;
+    height: 36px;
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-title,
+#cm-root[data-theme="rowdyruff"] .cm-caption,
+#cm-root[data-theme="rowdyruff"] .cm-icon-button {
+    color: #f1f1ec;
+    letter-spacing: 0.06em;
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-icon-button {
+    border-radius: 0;
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-icon-button:hover {
+    color: #ffffff;
+    background: #b92f35;
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-theme-meta-row {
+    color: #d8d8d3;
+    background: #191a1c;
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-prism-strip {
+    display: block;
+    height: 7px;
+    background: linear-gradient(110deg, #b92f35 0 35%, #3569b8 35% 68%, #3d9850 68%);
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-textarea {
+    background:
+        linear-gradient(120deg, rgb(185 47 53 / 7%) 0 22%, transparent 22% 72%, rgb(53 105 184 / 7%) 72%),
+        #242528 !important;
+    font-family: "Arial Narrow", Arial, sans-serif !important;
+    letter-spacing: 0.025em;
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-footer {
+    background: #111214;
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-clear-button,
+#cm-root[data-theme="rowdyruff"] .cm-save-button {
+    border-radius: 0;
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-save-button {
+    border: 1px solid #df555a;
+    color: #ffffff;
+    background: #9d2329;
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-launcher {
+    border: 2px solid #d6d6d1;
+    border-radius: 0;
+    background: #17181a;
+    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+
+/* The Sims plumbob */
+#cm-root[data-theme="sims"] {
+    --cm-bg: #f8fcff;
+    --cm-bar: linear-gradient(135deg, #e8f7ff, #c7ecfb);
+    --cm-editor: #f8fcff;
+    --cm-text: #264153;
+    --cm-muted: #628298;
+    --cm-border: #70b6d6;
+    --cm-accent: #55bf55;
+    --cm-accent-text: #ffffff;
+    --cm-danger: #df5964;
+    --cm-radius: 16px;
+    --cm-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --cm-shadow: 0 20px 50px rgb(54 130 167 / 28%);
+    --cm-icon-color: #54c654;
+    --cm-icon-alt: #249b3f;
+    --cm-icon-highlight: #d9ffd7;
+}
+
+#cm-root[data-theme="sims"] .cm-panel {
+    border-width: 2px;
+}
+
+#cm-root[data-theme="sims"] .cm-header {
+    min-height: 66px;
+}
+
+#cm-root[data-theme="sims"] .cm-header-mark {
+    width: 39px;
+    height: 49px;
+}
+
+#cm-root[data-theme="sims"] .cm-header-mark .cm-theme-symbol {
+    width: 39px;
+    height: 49px;
+}
+
+#cm-root[data-theme="sims"] .cm-title {
+    color: #235b7c;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+#cm-root[data-theme="sims"] .cm-caption,
+#cm-root[data-theme="sims"] .cm-icon-button {
+    color: #527b92;
+}
+
+#cm-root[data-theme="sims"] .cm-icon-button {
+    border-radius: 13px;
+}
+
+#cm-root[data-theme="sims"] .cm-icon-button:hover {
+    color: #1b6145;
+    background: #d5f2df;
+}
+
+#cm-root[data-theme="sims"] .cm-theme-meta-row {
+    color: #307c91;
+    background: #e8f7fc;
+}
+
+#cm-root[data-theme="sims"] .cm-prism-strip {
+    display: block;
+    height: 5px;
+    background: linear-gradient(90deg, #48b9df 0 68%, #59cb58 68%);
+}
+
+#cm-root[data-theme="sims"] .cm-textarea {
+    background:
+        radial-gradient(circle at 85% 17%, rgb(80 191 84 / 10%) 0 42px, transparent 43px),
+        linear-gradient(rgb(68 160 198 / 6%) 1px, transparent 1px),
+        #f8fcff !important;
+    background-size: auto, 100% 28px, auto !important;
+}
+
+#cm-root[data-theme="sims"] .cm-footer {
+    background: #e8f5fa;
+}
+
+#cm-root[data-theme="sims"] .cm-clear-button,
+#cm-root[data-theme="sims"] .cm-save-button {
+    border-radius: 17px;
+}
+
+#cm-root[data-theme="sims"] .cm-save-button {
+    background: linear-gradient(#66d468, #3bad4c);
+}
+
+#cm-root[data-theme="sims"] .cm-launcher {
+    border: 2px solid #dff6ff;
+    color: #5bcf5b;
+    background: #2a9dc5;
+}
+
+/* 16-bit pixel desk */
+#cm-root[data-theme="pixel"] {
+    --cm-bg: #f1ead2;
+    --cm-bar: #17264d;
+    --cm-editor: #f1ead2;
+    --cm-text: #17264d;
+    --cm-muted: #54607b;
+    --cm-border: #17264d;
+    --cm-accent: #df3f4d;
+    --cm-accent-text: #ffffff;
+    --cm-danger: #df3f4d;
+    --cm-radius: 0;
+    --cm-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --cm-shadow: 8px 8px 0 #17264d, 0 24px 48px rgb(0 0 0 / 28%);
+    --cm-icon-color: #17264d;
+    --cm-icon-cut: #f1ead2;
+    --cm-icon-accent-a: #ef4d5a;
+    --cm-icon-accent-b: #2e8fc7;
+    --cm-icon-accent-c: #49a85b;
+}
+
+#cm-root[data-theme="pixel"] .cm-panel {
+    border-width: 4px;
+}
+
+#cm-root[data-theme="pixel"] .cm-header {
+    min-height: 62px;
+    border-bottom: 4px solid #17264d;
+}
+
+#cm-root[data-theme="pixel"] .cm-header-mark {
+    width: 43px;
+    height: 39px;
+    color: #f1ead2;
+}
+
+#cm-root[data-theme="pixel"] .cm-header-mark .cm-theme-symbol {
+    width: 43px;
+    height: 39px;
+}
+
+#cm-root[data-theme="pixel"] .cm-title,
+#cm-root[data-theme="pixel"] .cm-caption,
+#cm-root[data-theme="pixel"] .cm-icon-button {
+    color: #f1ead2;
+    letter-spacing: 0.03em;
+}
+
+#cm-root[data-theme="pixel"] .cm-icon-button,
+#cm-root[data-theme="pixel"] .cm-clear-button,
+#cm-root[data-theme="pixel"] .cm-save-button {
+    border-radius: 0;
+}
+
+#cm-root[data-theme="pixel"] .cm-icon-button:hover {
+    color: #17264d;
+    background: #f1ead2;
+}
+
+#cm-root[data-theme="pixel"] .cm-theme-meta-row {
+    color: #17264d;
+    border-bottom: 3px solid #17264d;
+    background: #ded6ba;
+}
+
+#cm-root[data-theme="pixel"] .cm-textarea {
+    background:
+        linear-gradient(90deg, rgb(23 38 77 / 6%) 1px, transparent 1px),
+        linear-gradient(rgb(23 38 77 / 6%) 1px, transparent 1px),
+        #f1ead2 !important;
+    background-size: 16px 16px, 16px 16px, auto !important;
+}
+
+#cm-root[data-theme="pixel"] .cm-footer {
+    border-top: 4px solid #17264d;
+    background: #ded6ba;
+}
+
+#cm-root[data-theme="pixel"] .cm-clear-button {
+    border: 2px solid #17264d;
+    color: #17264d;
+}
+
+#cm-root[data-theme="pixel"] .cm-save-button {
+    border: 2px solid #17264d;
+    background: #df3f4d;
+}
+
+#cm-root[data-theme="pixel"] .cm-launcher {
+    border: 4px solid #17264d;
+    border-radius: 0;
+    color: #17264d;
+    background: #f1ead2;
+}
+
+/* Modern Warfare tactical dossier */
+#cm-root[data-theme="modernwarfare"] {
+    --cm-bg: #b8b9ae;
+    --cm-bar: #171b18;
+    --cm-editor: #b8b9ae;
+    --cm-text: #222820;
+    --cm-muted: #5d6559;
+    --cm-border: #596154;
+    --cm-accent: #353c32;
+    --cm-accent-text: #f0eddf;
+    --cm-danger: #8e3f37;
+    --cm-radius: 0;
+    --cm-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --cm-shadow: 0 22px 58px rgb(0 0 0 / 48%);
+    --cm-icon-color: #c4a160;
+    --cm-icon-alt: #d2b16e;
+}
+
+#cm-root[data-theme="modernwarfare"] .cm-panel {
+    border-width: 2px;
+}
+
+#cm-root[data-theme="modernwarfare"] .cm-header {
+    min-height: 65px;
+    border-bottom: 4px solid #a47c38;
+    background:
+        linear-gradient(135deg, transparent 0 72%, rgb(191 151 74 / 13%) 72%),
+        #171b18;
+}
+
+#cm-root[data-theme="modernwarfare"] .cm-header-mark {
+    width: 43px;
+    height: 43px;
+    border: 1px solid #676e61;
+    color: #c4a160;
+}
+
+#cm-root[data-theme="modernwarfare"] .cm-title,
+#cm-root[data-theme="modernwarfare"] .cm-caption,
+#cm-root[data-theme="modernwarfare"] .cm-icon-button {
+    color: #e9e5d6;
+    letter-spacing: 0.05em;
+}
+
+#cm-root[data-theme="modernwarfare"] .cm-icon-button,
+#cm-root[data-theme="modernwarfare"] .cm-clear-button,
+#cm-root[data-theme="modernwarfare"] .cm-save-button {
+    border-radius: 0;
+}
+
+#cm-root[data-theme="modernwarfare"] .cm-icon-button:hover {
+    color: #171b18;
+    background: #b99756;
+}
+
+#cm-root[data-theme="modernwarfare"] .cm-theme-meta-row {
+    color: #d8d5c8;
+    background: #30362e;
+}
+
+#cm-root[data-theme="modernwarfare"] .cm-textarea {
+    background:
+        radial-gradient(circle at 82% 24%, transparent 0 46px, rgb(77 87 72 / 9%) 47px 48px, transparent 49px),
+        linear-gradient(rgb(55 65 54 / 8%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(55 65 54 / 8%) 1px, transparent 1px),
+        #b8b9ae !important;
+    background-size: auto, 26px 26px, 26px 26px, auto !important;
+}
+
+#cm-root[data-theme="modernwarfare"] .cm-footer {
+    background: #aeb0a5;
+}
+
+#cm-root[data-theme="modernwarfare"] .cm-save-button {
+    border: 1px solid #5a624f;
+    background: #353c32;
+    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+#cm-root[data-theme="modernwarfare"] .cm-launcher {
+    border: 1px solid #7d846f;
+    border-radius: 0;
+    color: #d6c69e;
+    background: #242a23;
+    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+
+/* HYDRA red sector */
+#cm-root[data-theme="hydra"] {
+    --cm-bg: #d0d1cf;
+    --cm-bar: #111214;
+    --cm-editor: #d0d1cf;
+    --cm-text: #222225;
+    --cm-muted: #66666a;
+    --cm-border: #75171d;
+    --cm-accent: #76141b;
+    --cm-accent-text: #ffffff;
+    --cm-danger: #a51e27;
+    --cm-radius: 0;
+    --cm-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --cm-shadow: 0 24px 62px rgb(0 0 0 / 55%);
+    --cm-icon-color: #c62833;
+    --cm-icon-cut: #111214;
+}
+
+#cm-root[data-theme="hydra"] .cm-panel {
+    border-width: 2px;
+}
+
+#cm-root[data-theme="hydra"] .cm-header {
+    min-height: 68px;
+    border-bottom: 1px solid #a32830;
+    background:
+        linear-gradient(90deg, #8c1820 0 5px, transparent 5px calc(100% - 5px), #8c1820 calc(100% - 5px)),
+        #111214;
+}
+
+#cm-root[data-theme="hydra"] .cm-header-mark {
+    width: 48px;
+    height: 48px;
+    color: #c62833;
+}
+
+#cm-root[data-theme="hydra"] .cm-header-mark .cm-theme-symbol {
+    width: 46px;
+    height: 46px;
+}
+
+#cm-root[data-theme="hydra"] .cm-title,
+#cm-root[data-theme="hydra"] .cm-caption,
+#cm-root[data-theme="hydra"] .cm-icon-button {
+    color: #e7e7e3;
+    letter-spacing: 0.06em;
+}
+
+#cm-root[data-theme="hydra"] .cm-caption {
+    color: #cf6b71;
+}
+
+#cm-root[data-theme="hydra"] .cm-icon-button,
+#cm-root[data-theme="hydra"] .cm-clear-button,
+#cm-root[data-theme="hydra"] .cm-save-button {
+    border-radius: 0;
+}
+
+#cm-root[data-theme="hydra"] .cm-icon-button:hover {
+    color: #ffffff;
+    background: #8e1921;
+}
+
+#cm-root[data-theme="hydra"] .cm-theme-meta-row {
+    color: #8b1a21;
+    border-bottom: 1px solid #8b1a21;
+    background: #d0d1cf;
+}
+
+#cm-root[data-theme="hydra"] .cm-prism-strip {
+    display: block;
+    height: 5px;
+    background: linear-gradient(90deg, #121315 0 47%, #9c1c24 47% 53%, #121315 53%);
+}
+
+#cm-root[data-theme="hydra"] .cm-textarea {
+    border-top: 4px solid #861920 !important;
+    background:
+        linear-gradient(90deg, transparent 49.7%, rgb(126 19 26 / 9%) 49.7% 50.3%, transparent 50.3%),
+        linear-gradient(rgb(35 35 37 / 5%) 1px, transparent 1px),
+        #d0d1cf !important;
+    background-size: auto, 100% 25px, auto !important;
+}
+
+#cm-root[data-theme="hydra"] .cm-footer {
+    background: #c4c5c3;
+}
+
+#cm-root[data-theme="hydra"] .cm-status,
+#cm-root[data-theme="hydra"] .cm-clear-button {
+    color: #74151c;
+}
+
+#cm-root[data-theme="hydra"] .cm-save-button {
+    border: 1px solid #aa343c;
+    background: #76141b;
+}
+
+#cm-root[data-theme="hydra"] .cm-launcher {
+    border: 2px solid #8f2027;
+    border-radius: 0;
+    color: #e12f3a;
+    background: #111214;
+    clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+}
+
+/* Umbrella biohazard containment */
+#cm-root[data-theme="biohazard"] {
+    --cm-bg: #edf1f2;
+    --cm-bar: linear-gradient(135deg, #f8fafb, #d8e0e2);
+    --cm-editor: #f5f8f8;
+    --cm-text: #253137;
+    --cm-muted: #64757b;
+    --cm-border: #8d9ba0;
+    --cm-accent: #be1e28;
+    --cm-accent-text: #ffffff;
+    --cm-danger: #be1e28;
+    --cm-radius: 0;
+    --cm-font: "Arial Narrow", Arial, sans-serif;
+    --cm-shadow: 0 22px 52px rgb(43 61 68 / 32%);
+    --cm-icon-color: #c7202b;
+    --cm-icon-alt: #f4f7f7;
+}
+
+#cm-root[data-theme="biohazard"] .cm-panel {
+    border-width: 2px;
+}
+
+#cm-root[data-theme="biohazard"] .cm-header {
+    min-height: 67px;
+    color: #20292d;
+}
+
+#cm-root[data-theme="biohazard"] .cm-header-mark {
+    width: 46px;
+    height: 46px;
+    border: 1px solid #a8b2b6;
+    border-radius: 50%;
+    background: #f4f7f7;
+}
+
+#cm-root[data-theme="biohazard"] .cm-header-mark .cm-theme-symbol {
+    width: 42px;
+    height: 42px;
+}
+
+#cm-root[data-theme="biohazard"] .cm-title {
+    color: #253036;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+#cm-root[data-theme="biohazard"] .cm-caption,
+#cm-root[data-theme="biohazard"] .cm-icon-button {
+    color: #56666c;
+}
+
+#cm-root[data-theme="biohazard"] .cm-icon-button,
+#cm-root[data-theme="biohazard"] .cm-clear-button,
+#cm-root[data-theme="biohazard"] .cm-save-button {
+    border-radius: 0;
+}
+
+#cm-root[data-theme="biohazard"] .cm-icon-button:hover {
+    color: #ffffff;
+    background: #c41f29;
+}
+
+#cm-root[data-theme="biohazard"] .cm-theme-meta-row {
+    color: #a71922;
+    background: #e7ecee;
+}
+
+#cm-root[data-theme="biohazard"] .cm-prism-strip {
+    display: block;
+    height: 7px;
+    background: repeating-linear-gradient(135deg, #181d1f 0 9px, #d9ad28 9px 18px);
+}
+
+#cm-root[data-theme="biohazard"] .cm-textarea {
+    border-left: 5px solid #c7212b !important;
+    background:
+        linear-gradient(rgb(54 101 118 / 6%) 1px, transparent 1px),
+        #f7f9f9 !important;
+    background-size: 100% 24px, auto !important;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace !important;
+}
+
+#cm-root[data-theme="biohazard"] .cm-footer {
+    background: #e5ebed;
+}
+
+#cm-root[data-theme="biohazard"] .cm-status {
+    color: #28795a;
+}
+
+#cm-root[data-theme="biohazard"] .cm-save-button {
+    background: #be1e28;
+}
+
+#cm-root[data-theme="biohazard"] .cm-launcher {
+    border: 2px solid #89979c;
+    color: #c7202b;
+    background: #eef2f3;
+}
+
+/* Black Mesa HEV */
+#cm-root[data-theme="halflife"] {
+    --cm-bg: #c9c3ae;
+    --cm-bar: linear-gradient(105deg, #262925 0 73%, #df651b 73% 77%, #343833 77%);
+    --cm-editor: #d2cbb4;
+    --cm-text: #292a25;
+    --cm-muted: #625d50;
+    --cm-border: #282a26;
+    --cm-accent: #df651b;
+    --cm-accent-text: #171914;
+    --cm-danger: #a43f1d;
+    --cm-radius: 0;
+    --cm-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --cm-shadow: 0 22px 56px rgb(24 25 22 / 46%);
+    --cm-icon-color: #ef701d;
+    --cm-icon-cut: #292c27;
+}
+
+#cm-root[data-theme="halflife"] .cm-panel {
+    border-width: 2px;
+}
+
+#cm-root[data-theme="halflife"] .cm-header {
+    min-height: 66px;
+    border-bottom: 4px solid #df651b;
+}
+
+#cm-root[data-theme="halflife"] .cm-header-mark {
+    width: 45px;
+    height: 47px;
+    color: #ef701d;
+}
+
+#cm-root[data-theme="halflife"] .cm-header-mark .cm-theme-symbol {
+    width: 44px;
+    height: 46px;
+}
+
+#cm-root[data-theme="halflife"] .cm-title,
+#cm-root[data-theme="halflife"] .cm-caption,
+#cm-root[data-theme="halflife"] .cm-icon-button {
+    color: #e8e1cc;
+    letter-spacing: 0.04em;
+}
+
+#cm-root[data-theme="halflife"] .cm-caption {
+    color: #dd9b6b;
+}
+
+#cm-root[data-theme="halflife"] .cm-icon-button,
+#cm-root[data-theme="halflife"] .cm-clear-button,
+#cm-root[data-theme="halflife"] .cm-save-button {
+    border-radius: 0;
+}
+
+#cm-root[data-theme="halflife"] .cm-icon-button:hover {
+    color: #1e211d;
+    background: #df651b;
+}
+
+#cm-root[data-theme="halflife"] .cm-theme-meta-row {
+    color: #e0d8c0;
+    background: #393c37;
+}
+
+#cm-root[data-theme="halflife"] .cm-prism-strip {
+    display: block;
+    height: 6px;
+    background: repeating-linear-gradient(135deg, #262925 0 10px, #df651b 10px 20px);
+}
+
+#cm-root[data-theme="halflife"] .cm-textarea {
+    background:
+        linear-gradient(rgb(55 52 42 / 8%) 1px, transparent 1px),
+        #d2cbb4 !important;
+    background-size: 100% 25px, auto !important;
+}
+
+#cm-root[data-theme="halflife"] .cm-footer {
+    background:
+        repeating-linear-gradient(135deg, transparent 0 9px, rgb(35 37 33 / 10%) 9px 18px),
+        #c1baa5;
+}
+
+#cm-root[data-theme="halflife"] .cm-save-button {
+    border: 1px solid #8d3b0d;
+    background: #df651b;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+#cm-root[data-theme="halflife"] .cm-launcher {
+    border: 2px solid #222521;
+    border-radius: 0;
+    color: #f07825;
+    background: #343833;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+/* Fallout Vault-Tec personal log */
+#cm-root[data-theme="fallout"] {
+    --cm-bg: #d7d0ab;
+    --cm-bar: #174961;
+    --cm-editor: #ded7b4;
+    --cm-text: #19353c;
+    --cm-muted: #4f686a;
+    --cm-border: #1c4255;
+    --cm-accent: #e4bf3b;
+    --cm-accent-text: #193844;
+    --cm-danger: #a64c3c;
+    --cm-radius: 13px;
+    --cm-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --cm-shadow: 0 22px 54px rgb(10 23 29 / 46%);
+    --cm-icon-color: #f1ce45;
+    --cm-icon-alt: #174961;
+}
+
+#cm-root[data-theme="fallout"] .cm-panel {
+    border-width: 4px;
+}
+
+#cm-root[data-theme="fallout"] .cm-header {
+    min-height: 67px;
+    border-bottom: 5px solid #e2b932;
+    border-radius: 8px 8px 0 0;
+}
+
+#cm-root[data-theme="fallout"] .cm-header-mark {
+    width: 47px;
+    height: 47px;
+    color: #f1ce45;
+}
+
+#cm-root[data-theme="fallout"] .cm-header-mark .cm-theme-symbol {
+    width: 45px;
+    height: 45px;
+}
+
+#cm-root[data-theme="fallout"] .cm-title,
+#cm-root[data-theme="fallout"] .cm-caption,
+#cm-root[data-theme="fallout"] .cm-icon-button {
+    color: #f2db69;
+    letter-spacing: 0.04em;
+}
+
+#cm-root[data-theme="fallout"] .cm-caption {
+    color: #e6e0af;
+}
+
+#cm-root[data-theme="fallout"] .cm-icon-button {
+    border-radius: 4px;
+}
+
+#cm-root[data-theme="fallout"] .cm-icon-button:hover {
+    color: #173a49;
+    background: #efd155;
+}
+
+#cm-root[data-theme="fallout"] .cm-theme-meta-row {
+    color: #315667;
+    background: #d7d0ab;
+}
+
+#cm-root[data-theme="fallout"] .cm-textarea {
+    border-left: 6px solid #d8ae2d !important;
+    background:
+        repeating-linear-gradient(0deg, rgb(42 74 77 / 5%) 0 1px, transparent 1px 24px),
+        #e2dbb8 !important;
+}
+
+#cm-root[data-theme="fallout"] .cm-footer {
+    background: #cbc5a3;
+}
+
+#cm-root[data-theme="fallout"] .cm-status {
+    color: #2c6954;
+}
+
+#cm-root[data-theme="fallout"] .cm-clear-button,
+#cm-root[data-theme="fallout"] .cm-save-button {
+    border-radius: 5px;
+}
+
+#cm-root[data-theme="fallout"] .cm-save-button {
+    border: 2px solid #1c4b5f;
+    background: #e4bf3b;
+}
+
+#cm-root[data-theme="fallout"] .cm-launcher {
+    border: 4px solid #e0ba39;
+    color: #f3d04c;
+    background: #18485e;
+}
+
+/* Dead Space RIG log */
+#cm-root[data-theme="deadspace"] {
+    --cm-bg: #101618;
+    --cm-bar: #171d1f;
+    --cm-editor: #0d1416;
+    --cm-text: #aee5e8;
+    --cm-muted: #719da0;
+    --cm-border: #43585b;
+    --cm-accent: #18363a;
+    --cm-accent-text: #aef3f5;
+    --cm-danger: #d78047;
+    --cm-radius: 0;
+    --cm-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --cm-shadow: 0 24px 64px rgb(0 0 0 / 62%);
+    --cm-icon-color: #67dfe6;
+    --cm-icon-cut: #12191b;
+    --cm-icon-accent-a: #67dfe6;
+    --cm-icon-accent-b: #d97838;
+}
+
+#cm-root[data-theme="deadspace"] .cm-panel {
+    border-width: 2px;
+}
+
+#cm-root[data-theme="deadspace"] .cm-header {
+    min-height: 68px;
+    border-bottom: 1px solid #477a7f;
+    background:
+        linear-gradient(110deg, rgb(74 215 224 / 12%) 0 36%, transparent 36%),
+        #171d1f;
+}
+
+#cm-root[data-theme="deadspace"] .cm-header-mark {
+    width: 43px;
+    height: 46px;
+    color: #67dfe6;
+}
+
+#cm-root[data-theme="deadspace"] .cm-header-mark .cm-theme-symbol {
+    width: 42px;
+    height: 45px;
+}
+
+#cm-root[data-theme="deadspace"] .cm-title,
+#cm-root[data-theme="deadspace"] .cm-caption,
+#cm-root[data-theme="deadspace"] .cm-icon-button {
+    color: #b6f4f4;
+    letter-spacing: 0.06em;
+}
+
+#cm-root[data-theme="deadspace"] .cm-caption {
+    color: #6babae;
+}
+
+#cm-root[data-theme="deadspace"] .cm-icon-button,
+#cm-root[data-theme="deadspace"] .cm-clear-button,
+#cm-root[data-theme="deadspace"] .cm-save-button {
+    border-radius: 0;
+}
+
+#cm-root[data-theme="deadspace"] .cm-icon-button:hover {
+    color: #091012;
+    background: #69dce2;
+}
+
+#cm-root[data-theme="deadspace"] .cm-theme-meta-row {
+    color: #72b8bc;
+    background: #111719;
+}
+
+#cm-root[data-theme="deadspace"] .cm-editor-wrap {
+    position: relative;
+}
+
+#cm-root[data-theme="deadspace"] .cm-editor-wrap::before {
+    position: absolute;
+    z-index: 2;
+    top: 13px;
+    bottom: 13px;
+    left: 10px;
+    width: 7px;
+    background: repeating-linear-gradient(0deg, #65dce2 0 15px, #193237 15px 20px);
+    content: "";
+    pointer-events: none;
+}
+
+#cm-root[data-theme="deadspace"] .cm-textarea {
+    padding-left: 31px !important;
+    border-right: 4px solid #538f93 !important;
+    background:
+        linear-gradient(90deg, rgb(69 208 216 / 4%), transparent 55%),
+        linear-gradient(rgb(84 192 200 / 3%) 1px, transparent 1px),
+        #0d1416 !important;
+    background-size: auto, 100% 20px, auto !important;
+    caret-color: #6be1e6;
+}
+
+#cm-root[data-theme="deadspace"] .cm-footer {
+    background: #13191b;
+}
+
+#cm-root[data-theme="deadspace"] .cm-status,
+#cm-root[data-theme="deadspace"] .cm-status.is-dirty {
+    color: #d78047;
+}
+
+#cm-root[data-theme="deadspace"] .cm-save-button {
+    border: 1px solid #457a7e;
+    color: #aef3f5;
+    background: #18363a;
+    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+#cm-root[data-theme="deadspace"] .cm-launcher {
+    border: 2px solid #47777b;
+    border-radius: 0;
+    color: #68dfe5;
+    background: #12191b;
+    clip-path: polygon(10px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 5px 100%, 0 calc(100% - 5px), 0 10px);
+}
+
+/* Constantine 2005 // Into the Light */
+#cm-root[data-theme="intothelight"] {
+    --cm-bg: #c9c3b5;
+    --cm-bar: linear-gradient(180deg, #17191a, #0c0d0e);
+    --cm-editor: #c9c3b5;
+    --cm-text: #24231f;
+    --cm-muted: #625f56;
+    --cm-border: #515252;
+    --cm-accent: #1d1f20;
+    --cm-accent-text: #eee9de;
+    --cm-danger: #b72d38;
+    --cm-radius: 0;
+    --cm-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --cm-shadow: 0 24px 66px rgb(0 0 0 / 66%), 0 0 0 1px rgb(185 44 55 / 22%);
+    --cm-icon-color: #e7e0d1;
+    --cm-icon-accent-a: #b72d38;
+}
+
+#cm-root[data-theme="intothelight"] .cm-panel {
+    border-width: 2px;
+}
+
+#cm-root[data-theme="intothelight"] .cm-header {
+    min-height: 72px;
+    border-bottom: 1px solid #96313a;
+    background:
+        linear-gradient(90deg, transparent 0 65%, rgb(198 35 45 / 12%) 65%),
+        linear-gradient(180deg, #17191a, #0c0d0e);
+}
+
+#cm-root[data-theme="intothelight"] .cm-header-mark {
+    width: 49px;
+    height: 49px;
+    color: #e7e0d1;
+}
+
+#cm-root[data-theme="intothelight"] .cm-header-mark .cm-theme-symbol {
+    width: 48px;
+    height: 48px;
+}
+
+#cm-root[data-theme="intothelight"] .cm-title,
+#cm-root[data-theme="intothelight"] .cm-caption,
+#cm-root[data-theme="intothelight"] .cm-icon-button {
+    color: #eee9df;
+    letter-spacing: 0.05em;
+}
+
+#cm-root[data-theme="intothelight"] .cm-caption {
+    color: #d9565e;
+}
+
+#cm-root[data-theme="intothelight"] .cm-icon-button,
+#cm-root[data-theme="intothelight"] .cm-clear-button,
+#cm-root[data-theme="intothelight"] .cm-save-button {
+    border-radius: 0;
+}
+
+#cm-root[data-theme="intothelight"] .cm-icon-button:hover {
+    color: #f8eeea;
+    background: #9e202a;
+}
+
+#cm-root[data-theme="intothelight"] .cm-theme-meta-row {
+    color: #d7d0c4;
+    border-bottom: 1px solid #96313a;
+    background: #1b1d1e;
+}
+
+#cm-root[data-theme="intothelight"] .cm-prism-strip {
+    display: block;
+    height: 5px;
+    background: linear-gradient(90deg, #202223 0 61%, #b72d38 61% 64%, #6f7474 64% 78%, #202223 78%);
+}
+
+#cm-root[data-theme="intothelight"] .cm-textarea {
+    padding-left: 29px !important;
+    border-top: 4px solid #252626 !important;
+    border-bottom: 3px solid #a12d36 !important;
+    background:
+        linear-gradient(90deg, transparent 0 18px, rgb(143 35 42 / 30%) 18px 19px, transparent 19px),
+        radial-gradient(circle at 15px 18px, rgb(43 39 31 / 9%) 0 1px, transparent 1.5px),
+        linear-gradient(rgb(58 53 43 / 7%) 1px, transparent 1px),
+        #c9c3b5 !important;
+    background-size: auto, 27px 27px, 100% 25px, auto !important;
+}
+
+#cm-root[data-theme="intothelight"] .cm-footer {
+    color: #d8d4ca;
+    background: linear-gradient(90deg, #17191a 0 76%, #a32631 76% 77%, #222425 77%);
+}
+
+#cm-root[data-theme="intothelight"] .cm-status,
+#cm-root[data-theme="intothelight"] .cm-clear-button {
+    color: #d1cbc0;
+}
+
+#cm-root[data-theme="intothelight"] .cm-status.is-dirty {
+    color: #e15b64;
+}
+
+#cm-root[data-theme="intothelight"] .cm-save-button {
+    border: 1px solid #5e6060;
+    color: #eee9de;
+    background: #1d1f20;
+    clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+}
+
+#cm-root[data-theme="intothelight"] .cm-launcher {
+    border: 2px solid #862731;
+    border-radius: 0;
+    color: #e7e1d6;
+    background:
+        linear-gradient(135deg, rgb(190 35 46 / 24%), transparent 48%),
+        #17191a;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
 }
 
 .cm-settings .cm-settings-body {

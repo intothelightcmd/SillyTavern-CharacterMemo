@@ -34,10 +34,11 @@ test('settings and CSS cover every declared theme', async () => {
     }
 });
 
-test('theme catalogue groups all 21 themes and special themes have local artwork', async () => {
-    const [settings, panel] = await Promise.all([
+test('theme catalogue groups all 32 themes and special themes have local artwork', async () => {
+    const [settings, panel, css] = await Promise.all([
         readFile(new URL('settings.html', projectUrl), 'utf8'),
         readFile(new URL('panel.html', projectUrl), 'utf8'),
+        readFile(new URL('style.css', projectUrl), 'utf8'),
     ]);
     const specialThemes = [
         'gryffindor',
@@ -48,22 +49,53 @@ test('theme catalogue groups all 21 themes and special themes have local artwork
         'riddle',
         'shield',
         'nightcity',
+        'powerpuff',
+        'rowdyruff',
+        'sims',
+        'pixel',
+        'modernwarfare',
+        'hydra',
+        'biohazard',
+        'halflife',
+        'fallout',
+        'deadspace',
+        'intothelight',
     ];
 
-    assert.equal(THEME_VALUES.length, 21);
-    for (const label of ['기본 테마', '마법 세계', '작전·미래 세계']) {
+    assert.equal(THEME_VALUES.length, 32);
+    for (const label of ['기본 테마', '마법·오컬트 세계', '카툰·픽셀 세계', '작전·연구소 세계', '폐허·미래 세계']) {
         assert.match(settings, new RegExp(`<optgroup label=["']${label}["']`));
     }
     for (const theme of specialThemes) {
         assert.match(panel, new RegExp(`cm-symbol-${theme}`), `Missing special artwork: ${theme}`);
         assert.match(panel, new RegExp(`cm-meta-${theme}`), `Missing special metadata: ${theme}`);
+        assert.match(css, new RegExp(`data-theme=["']${theme}["']\\] \\.cm-symbol-${theme}`), `Artwork is not activated: ${theme}`);
+        assert.match(css, new RegExp(`data-theme=["']${theme}["']\\] \\.cm-meta-${theme}`), `Metadata is not activated: ${theme}`);
     }
     assert.doesNotMatch(panel, /(?:src|href)=["']https?:/u);
 });
 
 test('vector theme artwork is embedded directly without SVG use references', async () => {
     const panel = await readFile(new URL('panel.html', projectUrl), 'utf8');
-    const vectorThemes = ['gryffindor', 'slytherin', 'ravenclaw', 'hufflepuff', 'darkmark', 'shield'];
+    const vectorThemes = [
+        'gryffindor',
+        'slytherin',
+        'ravenclaw',
+        'hufflepuff',
+        'darkmark',
+        'shield',
+        'powerpuff',
+        'rowdyruff',
+        'sims',
+        'pixel',
+        'modernwarfare',
+        'hydra',
+        'biohazard',
+        'halflife',
+        'fallout',
+        'deadspace',
+        'intothelight',
+    ];
 
     assert.doesNotMatch(panel, /<use\b/u);
     for (const theme of vectorThemes) {
@@ -71,6 +103,11 @@ test('vector theme artwork is embedded directly without SVG use references', asy
             panel,
             new RegExp(`<svg class=["']cm-theme-symbol cm-symbol-${theme}["'][^>]*viewBox=["']0 0 100 100["'][^>]*><path`),
             `Artwork is not embedded for ${theme}`,
+        );
+        assert.equal(
+            [...panel.matchAll(new RegExp(`cm-symbol-${theme}`, 'g'))].length,
+            2,
+            `Artwork must be embedded in both launcher and header for ${theme}`,
         );
     }
 });

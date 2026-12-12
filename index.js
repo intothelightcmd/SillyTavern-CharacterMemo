@@ -23,6 +23,17 @@ export const THEME_VALUES = Object.freeze([
     'riddle',
     'shield',
     'nightcity',
+    'powerpuff',
+    'rowdyruff',
+    'sims',
+    'pixel',
+    'modernwarfare',
+    'hydra',
+    'biohazard',
+    'halflife',
+    'fallout',
+    'deadspace',
+    'intothelight',
 ]);
 
 const THEME_SET = new Set(THEME_VALUES);
