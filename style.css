@@ -177,6 +177,12 @@
     fill: var(--cm-icon-highlight, #ffffff);
 }
 
+#cm-root .cm-icon-frame {
+    fill: var(--cm-icon-frame, #f1f3f3);
+    stroke: var(--cm-icon-frame-stroke, #aab0b2);
+    stroke-width: 2;
+}
+
 #cm-root .cm-theme-meta,
 #cm-root .cm-theme-meta-row {
     display: none;
@@ -1716,9 +1722,9 @@
     --cm-accent: #ef6f9c;
     --cm-accent-text: #111113;
     --cm-danger: #db315f;
-    --cm-radius: 18px;
+    --cm-radius: 14px;
     --cm-font: "Arial Rounded MT Bold", Arial, sans-serif;
-    --cm-shadow: 0 22px 0 rgb(17 17 19 / 13%), 0 30px 58px rgb(0 0 0 / 25%);
+    --cm-shadow: 7px 7px 0 #151517, 0 28px 54px rgb(0 0 0 / 24%);
     --cm-icon-color: #111113;
     --cm-icon-cut: #ffffff;
     --cm-icon-accent-a: #ef6f9c;
@@ -1728,25 +1734,22 @@
 }
 
 #cm-root[data-theme="powerpuff"] .cm-panel {
-    border-width: 3px;
+    border-width: 4px;
 }
 
 #cm-root[data-theme="powerpuff"] .cm-header {
-    min-height: 66px;
-    border-bottom: 3px solid #151517;
+    min-height: 70px;
+    border-bottom: 4px solid #151517;
+    background: #ffffff;
 }
 
 #cm-root[data-theme="powerpuff"] .cm-header-mark {
-    width: 46px;
-    height: 46px;
-    border: 3px solid #151517;
-    border-radius: 50%;
-    background: #ffffff;
-    overflow: hidden;
+    width: 62px;
+    height: 42px;
 }
 
 #cm-root[data-theme="powerpuff"] .cm-header-mark .cm-theme-symbol {
-    width: 40px;
+    width: 60px;
     height: 40px;
 }
 
@@ -1772,26 +1775,29 @@
 }
 
 #cm-root[data-theme="powerpuff"] .cm-theme-meta-row {
-    color: #151517;
-    border-bottom: 2px solid #151517;
-    background: #ffffff;
+    color: #ffffff;
+    border-bottom: 0;
+    background: #151517;
+    font-weight: 900;
 }
 
 #cm-root[data-theme="powerpuff"] .cm-prism-strip {
     display: block;
-    height: 8px;
+    height: 11px;
     background: linear-gradient(90deg, #ef6f9c 0 33.333%, #65bfea 33.333% 66.666%, #79c969 66.666%);
 }
 
 #cm-root[data-theme="powerpuff"] .cm-textarea {
     background:
+        radial-gradient(circle at 90% 77%, rgb(17 17 19 / 10%) 0 7px, rgb(255 255 255 / 90%) 8px 15px, rgb(239 111 156 / 16%) 16px 28px, transparent 29px),
+        radial-gradient(circle at 75% 89%, rgb(17 17 19 / 9%) 0 6px, rgb(255 255 255 / 90%) 7px 14px, rgb(101 191 234 / 15%) 15px 26px, transparent 27px),
         radial-gradient(circle at 17px 17px, rgb(20 20 22 / 5%) 0 1px, transparent 1.5px),
         #fffefe !important;
-    background-size: 34px 34px, auto !important;
+    background-size: auto, auto, 34px 34px, auto !important;
 }
 
 #cm-root[data-theme="powerpuff"] .cm-footer {
-    border-top: 3px solid #151517;
+    border-top: 4px solid #151517;
     background: #ffffff;
 }
 
@@ -1806,23 +1812,28 @@
     background: #ef6f9c;
 }
 
+#cm-root[data-theme="powerpuff"] .cm-clear-button {
+    color: #111113;
+    background: #65bfea;
+}
+
 #cm-root[data-theme="powerpuff"] .cm-launcher {
-    border: 3px solid #151517;
+    border: 4px solid #151517;
     color: #111113;
     background: #ffffff;
     overflow: hidden;
 }
 
 #cm-root[data-theme="powerpuff"] .cm-launcher .cm-theme-symbol {
-    width: 42px;
-    height: 42px;
+    width: 43px;
+    height: 36px;
 }
 
 /* Rowdyruff Boys trouble file */
 #cm-root[data-theme="rowdyruff"] {
-    --cm-bg: #242528;
+    --cm-bg: #222326;
     --cm-bar: #111214;
-    --cm-editor: #242528;
+    --cm-editor: #27282c;
     --cm-text: #f0f0ec;
     --cm-muted: #a8a8a4;
     --cm-border: #08090a;
@@ -1831,35 +1842,34 @@
     --cm-danger: #ef565d;
     --cm-radius: 2px;
     --cm-font: Impact, "Arial Narrow", Arial, sans-serif;
-    --cm-shadow: 10px 12px 0 rgb(0 0 0 / 38%), 0 26px 58px rgb(0 0 0 / 48%);
+    --cm-shadow: 8px 8px 0 #08090a, 0 26px 58px rgb(0 0 0 / 48%);
     --cm-icon-accent-a: #b92f35;
     --cm-icon-accent-b: #3569b8;
     --cm-icon-accent-c: #3d9850;
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-panel {
-    border-width: 3px;
+    border-width: 4px;
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-header {
-    min-height: 66px;
-    border-bottom: 2px solid #08090a;
+    min-height: 70px;
+    border-bottom: 4px solid #08090a;
     background:
-        linear-gradient(118deg, rgb(185 47 53 / 35%) 0 24%, transparent 24% 71%, rgb(53 105 184 / 28%) 71%),
-        #111214;
+        linear-gradient(118deg, #a9252c 0 22%, #111214 22% 51%, #315d9f 51% 74%, #317a41 74%);
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-header-mark {
-    width: 48px;
-    height: 42px;
-    border: 2px solid #d7d7d2;
-    background: #1d1e21;
-    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    width: 54px;
+    height: 46px;
+    border: 3px solid #08090a;
+    background: #e7e6df;
+    clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-header-mark .cm-theme-symbol {
-    width: 42px;
-    height: 36px;
+    width: 48px;
+    height: 40px;
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-title,
@@ -1879,25 +1889,30 @@
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-theme-meta-row {
-    color: #d8d8d3;
-    background: #191a1c;
+    color: #f1f0e9;
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, #b92f35 0 33%, #3569b8 33% 66%, #3d9850 66%) 1;
+    background: #0d0e10;
+    font-weight: 900;
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-prism-strip {
     display: block;
-    height: 7px;
-    background: linear-gradient(110deg, #b92f35 0 35%, #3569b8 35% 68%, #3d9850 68%);
+    height: 10px;
+    background: linear-gradient(110deg, #b92f35 0 34%, #0d0e10 34% 37%, #3569b8 37% 67%, #0d0e10 67% 70%, #3d9850 70%);
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-textarea {
     background:
-        linear-gradient(120deg, rgb(185 47 53 / 7%) 0 22%, transparent 22% 72%, rgb(53 105 184 / 7%) 72%),
-        #242528 !important;
+        linear-gradient(125deg, transparent 0 15%, rgb(185 47 53 / 12%) 15% 19%, transparent 19% 48%, rgb(53 105 184 / 11%) 48% 52%, transparent 52% 78%, rgb(61 152 80 / 10%) 78% 82%, transparent 82%),
+        #27282c !important;
     font-family: "Arial Narrow", Arial, sans-serif !important;
     letter-spacing: 0.025em;
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-footer {
+    border-top: 5px solid transparent;
+    border-image: linear-gradient(90deg, #b92f35 0 33%, #3569b8 33% 66%, #3d9850 66%) 1;
     background: #111214;
 }
 
@@ -1907,64 +1922,73 @@
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-save-button {
-    border: 1px solid #df555a;
+    border: 2px solid #08090a;
     color: #ffffff;
-    background: #9d2329;
+    background: #a9252c;
+}
+
+#cm-root[data-theme="rowdyruff"] .cm-clear-button {
+    border: 2px solid #d8d8d3;
+    color: #d8d8d3;
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-launcher {
-    border: 2px solid #d6d6d1;
+    border: 4px solid #08090a;
     border-radius: 0;
-    background: #17181a;
+    background: #111214;
     clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
 }
 
 /* The Sims plumbob */
 #cm-root[data-theme="sims"] {
-    --cm-bg: #f8fcff;
-    --cm-bar: linear-gradient(135deg, #e8f7ff, #c7ecfb);
-    --cm-editor: #f8fcff;
+    --cm-bg: #eaf8ff;
+    --cm-bar: linear-gradient(180deg, #72cdf0, #4eadd6);
+    --cm-editor: #eaf8ff;
     --cm-text: #264153;
     --cm-muted: #628298;
-    --cm-border: #70b6d6;
+    --cm-border: #4d9fc5;
     --cm-accent: #55bf55;
     --cm-accent-text: #ffffff;
     --cm-danger: #df5964;
-    --cm-radius: 16px;
+    --cm-radius: 18px;
     --cm-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --cm-shadow: 0 20px 50px rgb(54 130 167 / 28%);
+    --cm-shadow: 0 8px 0 rgb(55 143 183 / 20%), 0 24px 50px rgb(54 130 167 / 27%);
     --cm-icon-color: #54c654;
     --cm-icon-alt: #249b3f;
     --cm-icon-highlight: #d9ffd7;
 }
 
 #cm-root[data-theme="sims"] .cm-panel {
-    border-width: 2px;
+    border-width: 3px;
 }
 
 #cm-root[data-theme="sims"] .cm-header {
-    min-height: 66px;
+    min-height: 70px;
+    border-bottom: 4px solid #2f8cb7;
 }
 
 #cm-root[data-theme="sims"] .cm-header-mark {
-    width: 39px;
-    height: 49px;
+    width: 47px;
+    height: 54px;
+    border: 2px solid #2f8cb7;
+    border-radius: 9px;
+    background: #ffffff;
 }
 
 #cm-root[data-theme="sims"] .cm-header-mark .cm-theme-symbol {
     width: 39px;
-    height: 49px;
+    height: 48px;
 }
 
 #cm-root[data-theme="sims"] .cm-title {
-    color: #235b7c;
+    color: #ffffff;
     font-size: 15px;
     font-weight: 800;
 }
 
 #cm-root[data-theme="sims"] .cm-caption,
 #cm-root[data-theme="sims"] .cm-icon-button {
-    color: #527b92;
+    color: #eafaff;
 }
 
 #cm-root[data-theme="sims"] .cm-icon-button {
@@ -1972,31 +1996,39 @@
 }
 
 #cm-root[data-theme="sims"] .cm-icon-button:hover {
-    color: #1b6145;
-    background: #d5f2df;
+    color: #256b8a;
+    background: #ffffff;
 }
 
 #cm-root[data-theme="sims"] .cm-theme-meta-row {
-    color: #307c91;
-    background: #e8f7fc;
+    color: #236885;
+    border-bottom: 1px solid #8ccde6;
+    background: #d9f2fb;
+    font-weight: 800;
 }
 
 #cm-root[data-theme="sims"] .cm-prism-strip {
     display: block;
-    height: 5px;
-    background: linear-gradient(90deg, #48b9df 0 68%, #59cb58 68%);
+    height: 8px;
+    background: linear-gradient(90deg, #48b9df 0 72%, #59cb58 72%);
 }
 
 #cm-root[data-theme="sims"] .cm-textarea {
+    margin: 10px !important;
+    width: calc(100% - 20px) !important;
+    height: calc(100% - 20px) !important;
+    padding: 16px 18px !important;
+    outline: 2px solid #9ed6eb;
+    outline-offset: -2px;
     background:
-        radial-gradient(circle at 85% 17%, rgb(80 191 84 / 10%) 0 42px, transparent 43px),
-        linear-gradient(rgb(68 160 198 / 6%) 1px, transparent 1px),
-        #f8fcff !important;
-    background-size: auto, 100% 28px, auto !important;
+        linear-gradient(rgb(68 160 198 / 5%) 1px, transparent 1px),
+        #ffffff !important;
+    background-size: 100% 28px, auto !important;
 }
 
 #cm-root[data-theme="sims"] .cm-footer {
-    background: #e8f5fa;
+    border-top: 2px solid #8ccde6;
+    background: #dff3fa;
 }
 
 #cm-root[data-theme="sims"] .cm-clear-button,
@@ -2005,31 +2037,38 @@
 }
 
 #cm-root[data-theme="sims"] .cm-save-button {
+    border: 2px solid #288d3c;
     background: linear-gradient(#66d468, #3bad4c);
 }
 
+#cm-root[data-theme="sims"] .cm-clear-button {
+    border: 2px solid #78bad6;
+    color: #326e88;
+    background: #ffffff;
+}
+
 #cm-root[data-theme="sims"] .cm-launcher {
-    border: 2px solid #dff6ff;
+    border: 3px solid #4aa8d1;
     color: #5bcf5b;
-    background: #2a9dc5;
+    background: #ffffff;
 }
 
 /* 16-bit pixel desk */
 #cm-root[data-theme="pixel"] {
-    --cm-bg: #f1ead2;
-    --cm-bar: #17264d;
-    --cm-editor: #f1ead2;
-    --cm-text: #17264d;
-    --cm-muted: #54607b;
-    --cm-border: #17264d;
-    --cm-accent: #df3f4d;
+    --cm-bg: #fff6d9;
+    --cm-bar: #1a2856;
+    --cm-editor: #fff6d9;
+    --cm-text: #16234d;
+    --cm-muted: #506087;
+    --cm-border: #101a3e;
+    --cm-accent: #42ad57;
     --cm-accent-text: #ffffff;
     --cm-danger: #df3f4d;
     --cm-radius: 0;
     --cm-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
-    --cm-shadow: 8px 8px 0 #17264d, 0 24px 48px rgb(0 0 0 / 28%);
-    --cm-icon-color: #17264d;
-    --cm-icon-cut: #f1ead2;
+    --cm-shadow: 9px 9px 0 #101a3e, 0 24px 48px rgb(0 0 0 / 25%);
+    --cm-icon-color: #16234d;
+    --cm-icon-cut: #fff6d9;
     --cm-icon-accent-a: #ef4d5a;
     --cm-icon-accent-b: #2e8fc7;
     --cm-icon-accent-c: #49a85b;
@@ -2040,8 +2079,8 @@
 }
 
 #cm-root[data-theme="pixel"] .cm-header {
-    min-height: 62px;
-    border-bottom: 4px solid #17264d;
+    min-height: 64px;
+    border-bottom: 4px solid #101a3e;
 }
 
 #cm-root[data-theme="pixel"] .cm-header-mark {
@@ -2058,7 +2097,7 @@
 #cm-root[data-theme="pixel"] .cm-title,
 #cm-root[data-theme="pixel"] .cm-caption,
 #cm-root[data-theme="pixel"] .cm-icon-button {
-    color: #f1ead2;
+    color: #fff6d9;
     letter-spacing: 0.03em;
 }
 
@@ -2069,44 +2108,65 @@
 }
 
 #cm-root[data-theme="pixel"] .cm-icon-button:hover {
-    color: #17264d;
-    background: #f1ead2;
+    color: #16234d;
+    background: #fff6d9;
 }
 
 #cm-root[data-theme="pixel"] .cm-theme-meta-row {
-    color: #17264d;
-    border-bottom: 3px solid #17264d;
-    background: #ded6ba;
+    color: #16234d;
+    border-bottom: 3px solid #101a3e;
+    background: #fff6d9;
+    font-weight: 900;
+}
+
+#cm-root[data-theme="pixel"] .cm-prism-strip {
+    display: block;
+    height: 9px;
+    border-bottom: 3px solid #101a3e;
+    background: linear-gradient(90deg, #ef4d5a 0 33.333%, #2e8fc7 33.333% 66.666%, #49a85b 66.666%);
 }
 
 #cm-root[data-theme="pixel"] .cm-textarea {
+    margin: 8px !important;
+    width: calc(100% - 16px) !important;
+    height: calc(100% - 16px) !important;
+    outline: 3px solid #16234d;
+    outline-offset: -3px;
     background:
-        linear-gradient(90deg, rgb(23 38 77 / 6%) 1px, transparent 1px),
-        linear-gradient(rgb(23 38 77 / 6%) 1px, transparent 1px),
-        #f1ead2 !important;
-    background-size: 16px 16px, 16px 16px, auto !important;
+        linear-gradient(90deg, rgb(22 35 77 / 7%) 1px, transparent 1px),
+        linear-gradient(rgb(22 35 77 / 7%) 1px, transparent 1px),
+        #fff6d9 !important;
+    background-size: 12px 12px, 12px 12px, auto !important;
 }
 
 #cm-root[data-theme="pixel"] .cm-footer {
-    border-top: 4px solid #17264d;
-    background: #ded6ba;
+    border-top: 4px solid #101a3e;
+    color: #fff6d9;
+    background: #1a2856;
 }
 
 #cm-root[data-theme="pixel"] .cm-clear-button {
-    border: 2px solid #17264d;
-    color: #17264d;
+    border: 3px solid #101a3e;
+    color: #16234d;
+    background: #fff6d9;
 }
 
 #cm-root[data-theme="pixel"] .cm-save-button {
-    border: 2px solid #17264d;
-    background: #df3f4d;
+    border: 3px solid #101a3e;
+    color: #ffffff;
+    background: #42ad57;
+}
+
+#cm-root[data-theme="pixel"] .cm-status,
+#cm-root[data-theme="pixel"] .cm-status.is-dirty {
+    color: #fff6d9;
 }
 
 #cm-root[data-theme="pixel"] .cm-launcher {
-    border: 4px solid #17264d;
+    border: 4px solid #101a3e;
     border-radius: 0;
-    color: #17264d;
-    background: #f1ead2;
+    color: #16234d;
+    background: #fff6d9;
 }
 
 /* Modern Warfare tactical dossier */
@@ -2304,9 +2364,9 @@
 
 /* Umbrella biohazard containment */
 #cm-root[data-theme="biohazard"] {
-    --cm-bg: #edf1f2;
+    --cm-bg: #e8edef;
     --cm-bar: linear-gradient(135deg, #f8fafb, #d8e0e2);
-    --cm-editor: #f5f8f8;
+    --cm-editor: #f7f9f9;
     --cm-text: #253137;
     --cm-muted: #64757b;
     --cm-border: #8d9ba0;
@@ -2315,31 +2375,34 @@
     --cm-danger: #be1e28;
     --cm-radius: 0;
     --cm-font: "Arial Narrow", Arial, sans-serif;
-    --cm-shadow: 0 22px 52px rgb(43 61 68 / 32%);
+    --cm-shadow: 0 18px 38px rgb(44 60 67 / 30%);
     --cm-icon-color: #c7202b;
     --cm-icon-alt: #f4f7f7;
+    --cm-icon-frame: #f1f3f3;
+    --cm-icon-frame-stroke: #aab0b2;
 }
 
 #cm-root[data-theme="biohazard"] .cm-panel {
-    border-width: 2px;
+    border-width: 1px;
 }
 
 #cm-root[data-theme="biohazard"] .cm-header {
-    min-height: 67px;
+    min-height: 68px;
+    border-bottom: 1px solid #aab4b8;
     color: #20292d;
+    background:
+        linear-gradient(135deg, rgb(255 255 255 / 75%), transparent 55%),
+        #d9e0e2;
 }
 
 #cm-root[data-theme="biohazard"] .cm-header-mark {
-    width: 46px;
-    height: 46px;
-    border: 1px solid #a8b2b6;
-    border-radius: 50%;
-    background: #f4f7f7;
+    width: 48px;
+    height: 48px;
 }
 
 #cm-root[data-theme="biohazard"] .cm-header-mark .cm-theme-symbol {
-    width: 42px;
-    height: 42px;
+    width: 46px;
+    height: 46px;
 }
 
 #cm-root[data-theme="biohazard"] .cm-title {
@@ -2365,27 +2428,32 @@
 }
 
 #cm-root[data-theme="biohazard"] .cm-theme-meta-row {
-    color: #a71922;
-    background: #e7ecee;
+    color: #5a6a70;
+    border-left: 5px solid #c7212b;
+    background: #edf1f2;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-weight: 800;
 }
 
 #cm-root[data-theme="biohazard"] .cm-prism-strip {
     display: block;
-    height: 7px;
+    height: 6px;
     background: repeating-linear-gradient(135deg, #181d1f 0 9px, #d9ad28 9px 18px);
 }
 
 #cm-root[data-theme="biohazard"] .cm-textarea {
     border-left: 5px solid #c7212b !important;
     background:
+        linear-gradient(90deg, rgb(54 101 118 / 5%) 1px, transparent 1px),
         linear-gradient(rgb(54 101 118 / 6%) 1px, transparent 1px),
         #f7f9f9 !important;
-    background-size: 100% 24px, auto !important;
+    background-size: 24px 24px, 24px 24px, auto !important;
     font-family: ui-monospace, "Cascadia Mono", Consolas, monospace !important;
 }
 
 #cm-root[data-theme="biohazard"] .cm-footer {
-    background: #e5ebed;
+    border-top: 1px solid #c3cccf;
+    background: #edf1f2;
 }
 
 #cm-root[data-theme="biohazard"] .cm-status {
@@ -2393,13 +2461,20 @@
 }
 
 #cm-root[data-theme="biohazard"] .cm-save-button {
+    border: 1px solid #991821;
     background: #be1e28;
 }
 
 #cm-root[data-theme="biohazard"] .cm-launcher {
     border: 2px solid #89979c;
+    border-radius: 0;
     color: #c7202b;
     background: #eef2f3;
+}
+
+#cm-root[data-theme="biohazard"] .cm-launcher .cm-theme-symbol {
+    width: 42px;
+    height: 42px;
 }
 
 /* Black Mesa HEV */

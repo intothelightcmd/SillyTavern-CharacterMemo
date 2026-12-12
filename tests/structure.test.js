@@ -112,6 +112,20 @@ test('vector theme artwork is embedded directly without SVG use references', asy
     }
 });
 
+test('mockup-restored themes keep their defining artwork and Umbrella label', async () => {
+    const [settings, panel, css] = await Promise.all([
+        readFile(new URL('settings.html', projectUrl), 'utf8'),
+        readFile(new URL('panel.html', projectUrl), 'utf8'),
+        readFile(new URL('style.css', projectUrl), 'utf8'),
+    ]);
+
+    assert.match(settings, /<option value="biohazard">엄브렐라<\/option>/u);
+    assert.match(panel, /cm-symbol-powerpuff[^>]*>[\s\S]*?<circle class="cm-icon-accent-a"/u);
+    assert.match(panel, /cm-symbol-biohazard[^>]*><path class="cm-icon-frame"/u);
+    assert.match(css, /data-theme="pixel"\] \.cm-prism-strip\s*\{[^}]*display:\s*block/u);
+    assert.match(css, /data-theme="biohazard"\] \.cm-launcher\s*\{[^}]*border-radius:\s*0/u);
+});
+
 test('settings drawer leaves its collapsed display state to SillyTavern', async () => {
     const [settings, css] = await Promise.all([
         readFile(new URL('settings.html', projectUrl), 'utf8'),
