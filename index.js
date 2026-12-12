@@ -142,6 +142,29 @@ export function createCharacterIdentity(sourceContext) {
     };
 }
 
+export function migrateCharacterNoteForRename(notes, oldAvatar, newAvatar) {
+    if (!isRecord(notes)) {
+        return false;
+    }
+
+    const previousAvatar = String(oldAvatar ?? '').trim();
+    const nextAvatar = String(newAvatar ?? '').trim();
+    if (!previousAvatar || !nextAvatar || previousAvatar === nextAvatar) {
+        return false;
+    }
+
+    const previousKey = `avatar:${previousAvatar}`;
+    const nextKey = `avatar:${nextAvatar}`;
+    const note = normalizeNote(notes[previousKey]);
+    if (!note) {
+        return false;
+    }
+
+    notes[nextKey] = { ...note, avatar: nextAvatar };
+    delete notes[previousKey];
+    return true;
+}
+
 export function parseBackupPayload(payload) {
     if (!isRecord(payload)) {
         throw new Error('백업 파일의 최상위 값이 객체가 아닙니다.');
@@ -632,6 +655,7 @@ function updateDragTarget(drag, event, element) {
     if (Math.abs(dx) + Math.abs(dy) > 3) {
         drag.moved = true;
     }
+    // Direct pointer feedback is intentional: rAF batching in v0.1.2 felt slower in live use.
     element.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
 }
 
@@ -852,6 +876,33 @@ function bindSillyTavernEvents() {
         if (eventType) {
             eventSource.on(eventType, scheduleSync);
         }
+    }
+
+    const characterRenamed = eventTypes.CHARACTER_RENAMED;
+    if (characterRenamed) {
+        eventSource.on(characterRenamed, (oldAvatar, newAvatar) => {
+            const previousAvatar = String(oldAvatar ?? '').trim();
+            const nextAvatar = String(newAvatar ?? '').trim();
+            if (!previousAvatar || !nextAvatar || previousAvatar === nextAvatar) {
+                return;
+            }
+
+            const previousKey = `avatar:${previousAvatar}`;
+            const nextKey = `avatar:${nextAvatar}`;
+            const noteMoved = migrateCharacterNoteForRename(settings.notes, previousAvatar, nextAvatar);
+
+            if (currentIdentity?.key === previousKey) {
+                currentIdentity = {
+                    ...currentIdentity,
+                    key: nextKey,
+                    avatar: nextAvatar,
+                };
+            }
+
+            if (noteMoved) {
+                requestSettingsSave();
+            }
+        });
     }
 }
 

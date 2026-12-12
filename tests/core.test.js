@@ -3,6 +3,7 @@ import test from 'node:test';
 
 import {
     createCharacterIdentity,
+    migrateCharacterNoteForRename,
     normalizeSettings,
     parseBackupPayload,
 } from '../index.js';
@@ -77,6 +78,26 @@ test('createCharacterIdentity separates duplicated cards and ignores groups', ()
     assert.equal(createCharacterIdentity(context).key, 'avatar:Neo_1.png');
     context.groupId = 'group-1';
     assert.equal(createCharacterIdentity(context), null);
+});
+
+test('migrateCharacterNoteForRename moves a memo to the renamed avatar key', () => {
+    const notes = {
+        'avatar:Neo.png': {
+            text: 'Follow the white rabbit.',
+            name: 'Neo',
+            avatar: 'Neo.png',
+            updatedAt: '2026-12-12T00:00:00.000Z',
+        },
+    };
+
+    assert.equal(migrateCharacterNoteForRename(notes, 'Neo.png', 'Thomas_Anderson.png'), true);
+    assert.equal(Object.hasOwn(notes, 'avatar:Neo.png'), false);
+    assert.deepEqual(notes['avatar:Thomas_Anderson.png'], {
+        text: 'Follow the white rabbit.',
+        name: 'Neo',
+        avatar: 'Thomas_Anderson.png',
+        updatedAt: '2026-12-12T00:00:00.000Z',
+    });
 });
 
 test('parseBackupPayload reads the supported envelope', () => {

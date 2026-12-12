@@ -788,6 +788,10 @@
         linear-gradient(115deg, #008da8, #1e9a69 30%, #455cc7 63%, #252a31 88%) border-box;
 }
 
+#cm-root[data-theme="prism"] .cm-launcher {
+    color: #40566a;
+}
+
 #cm-root[data-theme="prism"] .cm-prism-strip {
     flex: 0 0 auto;
     display: block;
@@ -800,7 +804,7 @@
     border-color: #bbc1c8;
 }
 
-.cm-settings .inline-drawer-content {
+.cm-settings .cm-settings-body {
     display: flex;
     flex-direction: column;
     gap: 8px;

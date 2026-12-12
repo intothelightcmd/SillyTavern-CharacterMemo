@@ -34,6 +34,23 @@ test('settings and CSS cover every declared theme', async () => {
     }
 });
 
+test('settings drawer leaves its collapsed display state to SillyTavern', async () => {
+    const [settings, css] = await Promise.all([
+        readFile(new URL('settings.html', projectUrl), 'utf8'),
+        readFile(new URL('style.css', projectUrl), 'utf8'),
+    ]);
+
+    assert.match(settings, /<div class="inline-drawer-content">\s*<div class="cm-settings-body">/u);
+    assert.doesNotMatch(css, /\.cm-settings\s+\.inline-drawer-content\s*\{[^}]*display\s*:/u);
+    assert.match(css, /\.cm-settings\s+\.cm-settings-body\s*\{[^}]*display:\s*flex/u);
+});
+
+test('Prism launcher icon uses a readable cool dark color', async () => {
+    const css = await readFile(new URL('style.css', projectUrl), 'utf8');
+
+    assert.match(css, /#cm-root\[data-theme="prism"\]\s+\.cm-launcher\s*\{[^}]*color:\s*#40566a/u);
+});
+
 test('manifest lifecycle hook points to an exported function', async () => {
     const [manifestText, source] = await Promise.all([
         readFile(new URL('manifest.json', projectUrl), 'utf8'),
