@@ -126,15 +126,22 @@ test('mockup-restored themes keep their defining artwork and Umbrella label', as
     assert.match(css, /data-theme="biohazard"\] \.cm-launcher\s*\{[^}]*border-radius:\s*0/u);
 });
 
-test('Rowdyruff restores its original shell and changes only the writing surface', async () => {
-    const css = await readFile(new URL('style.css', projectUrl), 'utf8');
+test('Rowdyruff matches the approved restrained dossier mockup', async () => {
+    const [panel, css] = await Promise.all([
+        readFile(new URL('panel.html', projectUrl), 'utf8'),
+        readFile(new URL('style.css', projectUrl), 'utf8'),
+    ]);
 
-    assert.match(css, /data-theme="rowdyruff"\] \.cm-header\s*\{[^}]*linear-gradient\(118deg/u);
-    assert.match(css, /data-theme="rowdyruff"\] \.cm-header-mark\s*\{[^}]*background:\s*#e7e6df/u);
-    assert.match(css, /data-theme="rowdyruff"\] \.cm-textarea\s*\{[^}]*#f3eee2 !important/u);
-    assert.match(css, /data-theme="rowdyruff"\] \.cm-textarea\s*\{[^}]*color:\s*#202124 !important/u);
-    assert.doesNotMatch(css, /data-theme="rowdyruff"\] \.cm-editor-wrap::after/u);
-    assert.doesNotMatch(css, /data-theme="rowdyruff"\] \.cm-title\s*\{[^}]*text-shadow/u);
+    assert.match(panel, /cm-meta-rowdyruff"><span>RAMPAGE LOG<\/span><span>BRICK · BOOMER · BUTCH<\/span>/u);
+    assert.match(panel, /class="cm-editor-tag">DO NOT DELETE<\/span>/u);
+    assert.match(css, /data-theme="rowdyruff"\] \.cm-header\s*\{[^}]*background:\s*#17191c/u);
+    assert.match(css, /data-theme="rowdyruff"\] \.cm-header\s*\{[^}]*border-image:\s*linear-gradient\(90deg/u);
+    assert.match(css, /data-theme="rowdyruff"\] \.cm-prism-strip\s*\{[^}]*display:\s*none/u);
+    assert.match(css, /data-theme="rowdyruff"\] \.cm-editor-wrap\s*\{[^}]*repeating-linear-gradient\(135deg/u);
+    assert.match(css, /data-theme="rowdyruff"\] \.cm-editor-tag\s*\{[^}]*color:\s*#78d467/u);
+    assert.match(css, /data-theme="rowdyruff"\] \.cm-save-button\s*\{[^}]*color:\s*#78d467/u);
+    assert.match(css, /data-theme="rowdyruff"\] \.cm-footer\s*\{[^}]*background:\s*#d4d7d3/u);
+    assert.doesNotMatch(css, /data-theme="rowdyruff"\] \.cm-header\s*\{[^}]*linear-gradient\(118deg/u);
 });
 
 test('settings drawer leaves its collapsed display state to SillyTavern', async () => {
