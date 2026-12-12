@@ -15,6 +15,14 @@ export const THEME_VALUES = Object.freeze([
     'eink',
     'aqua',
     'prism',
+    'gryffindor',
+    'slytherin',
+    'ravenclaw',
+    'hufflepuff',
+    'darkmark',
+    'riddle',
+    'shield',
+    'nightcity',
 ]);
 
 const THEME_SET = new Set(THEME_VALUES);

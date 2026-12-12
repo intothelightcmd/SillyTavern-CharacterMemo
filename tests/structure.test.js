@@ -34,6 +34,33 @@ test('settings and CSS cover every declared theme', async () => {
     }
 });
 
+test('theme catalogue groups all 21 themes and special themes have local artwork', async () => {
+    const [settings, panel] = await Promise.all([
+        readFile(new URL('settings.html', projectUrl), 'utf8'),
+        readFile(new URL('panel.html', projectUrl), 'utf8'),
+    ]);
+    const specialThemes = [
+        'gryffindor',
+        'slytherin',
+        'ravenclaw',
+        'hufflepuff',
+        'darkmark',
+        'riddle',
+        'shield',
+        'nightcity',
+    ];
+
+    assert.equal(THEME_VALUES.length, 21);
+    for (const label of ['기본 테마', '마법 세계', '작전·미래 세계']) {
+        assert.match(settings, new RegExp(`<optgroup label=["']${label}["']`));
+    }
+    for (const theme of specialThemes) {
+        assert.match(panel, new RegExp(`cm-symbol-${theme}`), `Missing special artwork: ${theme}`);
+        assert.match(panel, new RegExp(`cm-meta-${theme}`), `Missing special metadata: ${theme}`);
+    }
+    assert.doesNotMatch(panel, /(?:src|href)=["']https?:/u);
+});
+
 test('settings drawer leaves its collapsed display state to SillyTavern', async () => {
     const [settings, css] = await Promise.all([
         readFile(new URL('settings.html', projectUrl), 'utf8'),

@@ -125,6 +125,137 @@
     color: var(--cm-muted);
 }
 
+#cm-root .cm-svg-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#cm-root .cm-theme-symbol {
+    display: none;
+    width: 30px;
+    height: 30px;
+    color: var(--cm-icon-color, currentColor);
+    pointer-events: none;
+}
+
+#cm-root span.cm-theme-symbol {
+    width: auto;
+    height: auto;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+}
+
+#cm-root .cm-icon-main {
+    fill: currentColor;
+}
+
+#cm-root .cm-icon-cut {
+    fill: var(--cm-icon-cut, var(--cm-bar));
+}
+
+#cm-root .cm-icon-alt {
+    fill: var(--cm-icon-alt, currentColor);
+}
+
+#cm-root .cm-icon-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#cm-root .cm-theme-meta,
+#cm-root .cm-theme-meta-row {
+    display: none;
+}
+
+#cm-root .cm-theme-meta {
+    flex: 0 0 auto;
+    border-bottom: 1px solid var(--cm-border);
+}
+
+#cm-root .cm-theme-meta-row {
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 11px;
+    color: var(--cm-muted);
+    background: var(--cm-editor);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+#cm-root .cm-theme-meta-row span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#cm-root:is(
+    [data-theme="gryffindor"],
+    [data-theme="slytherin"],
+    [data-theme="ravenclaw"],
+    [data-theme="hufflepuff"],
+    [data-theme="darkmark"],
+    [data-theme="riddle"],
+    [data-theme="shield"],
+    [data-theme="nightcity"]
+) .cm-default-launcher-icon,
+#cm-root:is(
+    [data-theme="gryffindor"],
+    [data-theme="slytherin"],
+    [data-theme="ravenclaw"],
+    [data-theme="hufflepuff"],
+    [data-theme="darkmark"],
+    [data-theme="riddle"],
+    [data-theme="shield"],
+    [data-theme="nightcity"]
+) .cm-default-header-icon {
+    display: none;
+}
+
+#cm-root:is(
+    [data-theme="gryffindor"],
+    [data-theme="slytherin"],
+    [data-theme="ravenclaw"],
+    [data-theme="hufflepuff"],
+    [data-theme="darkmark"],
+    [data-theme="riddle"],
+    [data-theme="shield"],
+    [data-theme="nightcity"]
+) .cm-theme-meta {
+    display: block;
+}
+
+#cm-root[data-theme="gryffindor"] .cm-symbol-gryffindor,
+#cm-root[data-theme="slytherin"] .cm-symbol-slytherin,
+#cm-root[data-theme="ravenclaw"] .cm-symbol-ravenclaw,
+#cm-root[data-theme="hufflepuff"] .cm-symbol-hufflepuff,
+#cm-root[data-theme="darkmark"] .cm-symbol-darkmark,
+#cm-root[data-theme="riddle"] .cm-symbol-riddle,
+#cm-root[data-theme="shield"] .cm-symbol-shield,
+#cm-root[data-theme="nightcity"] .cm-symbol-nightcity {
+    display: block;
+}
+
+#cm-root[data-theme="gryffindor"] .cm-meta-gryffindor,
+#cm-root[data-theme="slytherin"] .cm-meta-slytherin,
+#cm-root[data-theme="ravenclaw"] .cm-meta-ravenclaw,
+#cm-root[data-theme="hufflepuff"] .cm-meta-hufflepuff,
+#cm-root[data-theme="darkmark"] .cm-meta-darkmark,
+#cm-root[data-theme="riddle"] .cm-meta-riddle,
+#cm-root[data-theme="shield"] .cm-meta-shield,
+#cm-root[data-theme="nightcity"] .cm-meta-nightcity {
+    display: flex;
+}
+
 #cm-root .cm-title-group {
     flex: 1;
     min-width: 0;
@@ -804,6 +935,713 @@
     border-color: #bbc1c8;
 }
 
+/* Hogwarts house collection */
+#cm-root:is(
+    [data-theme="gryffindor"],
+    [data-theme="slytherin"],
+    [data-theme="ravenclaw"],
+    [data-theme="hufflepuff"]
+) .cm-header {
+    min-height: 62px;
+    color: var(--cm-house-header-text);
+}
+
+#cm-root:is(
+    [data-theme="gryffindor"],
+    [data-theme="slytherin"],
+    [data-theme="ravenclaw"],
+    [data-theme="hufflepuff"]
+) .cm-header-mark {
+    position: relative;
+    width: 42px;
+    height: 45px;
+    color: var(--cm-icon-color);
+    background: var(--cm-crest-bg);
+    clip-path: polygon(8% 0, 92% 0, 100% 67%, 50% 100%, 0 67%);
+}
+
+#cm-root:is(
+    [data-theme="gryffindor"],
+    [data-theme="slytherin"],
+    [data-theme="ravenclaw"],
+    [data-theme="hufflepuff"]
+) .cm-header-mark::after {
+    position: absolute;
+    inset: 4px;
+    border: 1px solid currentColor;
+    clip-path: inherit;
+    content: "";
+    opacity: 0.42;
+    pointer-events: none;
+}
+
+#cm-root:is(
+    [data-theme="gryffindor"],
+    [data-theme="slytherin"],
+    [data-theme="ravenclaw"],
+    [data-theme="hufflepuff"]
+) .cm-header-mark .cm-theme-symbol {
+    position: relative;
+    z-index: 1;
+    width: 33px;
+    height: 33px;
+}
+
+#cm-root:is(
+    [data-theme="gryffindor"],
+    [data-theme="slytherin"],
+    [data-theme="ravenclaw"],
+    [data-theme="hufflepuff"]
+) .cm-title {
+    color: var(--cm-house-header-text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+}
+
+#cm-root:is(
+    [data-theme="gryffindor"],
+    [data-theme="slytherin"],
+    [data-theme="ravenclaw"],
+    [data-theme="hufflepuff"]
+) .cm-caption,
+#cm-root:is(
+    [data-theme="gryffindor"],
+    [data-theme="slytherin"],
+    [data-theme="ravenclaw"],
+    [data-theme="hufflepuff"]
+) .cm-icon-button {
+    color: var(--cm-house-header-muted);
+}
+
+#cm-root:is(
+    [data-theme="gryffindor"],
+    [data-theme="slytherin"],
+    [data-theme="ravenclaw"],
+    [data-theme="hufflepuff"]
+) .cm-footer {
+    background: var(--cm-house-footer);
+}
+
+#cm-root:is(
+    [data-theme="gryffindor"],
+    [data-theme="slytherin"],
+    [data-theme="ravenclaw"],
+    [data-theme="hufflepuff"]
+) .cm-theme-meta-row {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+#cm-root[data-theme="gryffindor"] {
+    --cm-bg: #f4eddf;
+    --cm-bar: #711828;
+    --cm-editor: #f4eddf;
+    --cm-text: #30251f;
+    --cm-muted: #786d5e;
+    --cm-border: #c3af87;
+    --cm-accent: #711828;
+    --cm-accent-text: #fff8e7;
+    --cm-danger: #9f293b;
+    --cm-radius: 8px 8px 5px 5px;
+    --cm-font: Georgia, "Times New Roman", serif;
+    --cm-shadow: 0 22px 56px rgb(74 42 30 / 38%);
+    --cm-house-header-text: #fff8e7;
+    --cm-house-header-muted: #ecdcae;
+    --cm-house-footer: #e9dfcd;
+    --cm-crest-bg: #e4c365;
+    --cm-icon-color: #681522;
+    --cm-icon-cut: #e4c365;
+}
+
+#cm-root[data-theme="gryffindor"] .cm-panel {
+    border-width: 2px;
+}
+
+#cm-root[data-theme="gryffindor"] .cm-theme-meta-row {
+    color: #681522;
+    background: #e9dfcd;
+}
+
+#cm-root[data-theme="gryffindor"] .cm-textarea {
+    background:
+        repeating-linear-gradient(0deg, transparent 0 28px, rgb(113 24 40 / 8%) 28px 29px),
+        #f4eddf !important;
+    line-height: 29px !important;
+}
+
+#cm-root[data-theme="gryffindor"] .cm-launcher {
+    --cm-icon-color: #f5d779;
+    --cm-icon-cut: #711828;
+    border: 2px solid #e4c365;
+    color: #f5d779;
+    background: #711828;
+}
+
+#cm-root[data-theme="slytherin"] {
+    --cm-bg: #eff2ed;
+    --cm-bar: #124f3d;
+    --cm-editor: #eff2ed;
+    --cm-text: #1f312b;
+    --cm-muted: #60716b;
+    --cm-border: #9caca5;
+    --cm-accent: #124f3d;
+    --cm-accent-text: #f1f7f4;
+    --cm-danger: #8e3e48;
+    --cm-radius: 2px;
+    --cm-font: Georgia, "Times New Roman", serif;
+    --cm-shadow: 0 22px 56px rgb(19 52 42 / 34%);
+    --cm-house-header-text: #f4faf7;
+    --cm-house-header-muted: #cadbd4;
+    --cm-house-footer: #e0e6e2;
+    --cm-crest-bg: #c9d3d5;
+    --cm-icon-color: #124f3d;
+    --cm-icon-cut: #c9d3d5;
+}
+
+#cm-root[data-theme="slytherin"] .cm-theme-meta-row {
+    color: #124f3d;
+    background: #dce5e0;
+}
+
+#cm-root[data-theme="slytherin"] .cm-textarea {
+    background:
+        linear-gradient(135deg, rgb(18 79 61 / 5%) 25%, transparent 25%) 0 0 / 19px 19px,
+        #eff2ed !important;
+}
+
+#cm-root[data-theme="slytherin"] .cm-launcher {
+    --cm-icon-color: #e6efec;
+    --cm-icon-cut: #124f3d;
+    border: 2px solid #d5dde0;
+    color: #e6efec;
+    background: #124f3d;
+}
+
+#cm-root[data-theme="ravenclaw"] {
+    --cm-bg: #f0f3f2;
+    --cm-bar: linear-gradient(135deg, #0b2d5b, #164c88 60%, #0e315f);
+    --cm-editor: #f0f3f2;
+    --cm-text: #1d3047;
+    --cm-muted: #65778a;
+    --cm-border: #9fb3c3;
+    --cm-accent: #174a7e;
+    --cm-accent-text: #f4f8fb;
+    --cm-danger: #a44955;
+    --cm-radius: 18px 18px 4px 4px;
+    --cm-font: Georgia, "Times New Roman", serif;
+    --cm-shadow: 0 23px 60px rgb(0 9 25 / 46%);
+    --cm-house-header-text: #f3f7fb;
+    --cm-house-header-muted: #cfdeea;
+    --cm-house-footer: #dfe6e9;
+    --cm-crest-bg: #103865;
+    --cm-icon-color: #e3ebf1;
+    --cm-icon-cut: #103865;
+}
+
+#cm-root[data-theme="ravenclaw"] .cm-panel {
+    background:
+        radial-gradient(circle at 18% 17%, #dfeaf2 0 1px, transparent 1.7px) 0 0 / 65px 65px,
+        radial-gradient(circle at 71% 25%, #8eb6d8 0 1.2px, transparent 1.8px) 0 0 / 91px 91px,
+        #f0f3f2;
+}
+
+#cm-root[data-theme="ravenclaw"] .cm-header-mark {
+    border: 1px solid #8facbf;
+    border-radius: 50%;
+    clip-path: none;
+    box-shadow: inset 0 0 0 3px #174b7f;
+}
+
+#cm-root[data-theme="ravenclaw"] .cm-header-mark::after {
+    border-radius: 50%;
+    clip-path: none;
+}
+
+#cm-root[data-theme="ravenclaw"] .cm-theme-meta-row {
+    color: #174a7e;
+    background: #dce6ed;
+}
+
+#cm-root[data-theme="ravenclaw"] .cm-editor-wrap {
+    position: relative;
+}
+
+#cm-root[data-theme="ravenclaw"] .cm-editor-wrap::after {
+    position: absolute;
+    right: -31px;
+    bottom: -38px;
+    width: 150px;
+    height: 150px;
+    border: 1px solid rgb(23 74 126 / 10%);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 18px rgb(23 74 126 / 3%), inset 0 0 0 42px rgb(23 74 126 / 3%);
+    content: "";
+    pointer-events: none;
+}
+
+#cm-root[data-theme="ravenclaw"] .cm-textarea {
+    position: relative;
+    z-index: 1;
+    background:
+        radial-gradient(circle at 82% 19%, rgb(24 73 125 / 8%) 0 1.5px, transparent 2px),
+        radial-gradient(circle at 16% 72%, rgb(24 73 125 / 7%) 0 1.3px, transparent 1.8px),
+        #f0f3f2 !important;
+}
+
+#cm-root[data-theme="ravenclaw"] .cm-launcher {
+    --cm-icon-color: #edf5fa;
+    --cm-icon-cut: #103c6d;
+    border: 2px solid #dbe7ef;
+    color: #edf5fa;
+    background: #103c6d;
+    box-shadow: none !important;
+}
+
+#cm-root[data-theme="hufflepuff"] {
+    --cm-bg: #f5f0e2;
+    --cm-bar: #1c1e20;
+    --cm-editor: #f5f0e2;
+    --cm-text: #292a28;
+    --cm-muted: #756f60;
+    --cm-border: #b9ad8b;
+    --cm-accent: #e2ba2f;
+    --cm-accent-text: #1c1e20;
+    --cm-danger: #9a3d3d;
+    --cm-radius: 5px;
+    --cm-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --cm-shadow: 0 22px 55px rgb(46 43 34 / 36%);
+    --cm-house-header-text: #fff8df;
+    --cm-house-header-muted: #e5d79f;
+    --cm-house-footer: #e9e1d0;
+    --cm-crest-bg: #e2ba2f;
+    --cm-icon-color: #1c1e20;
+    --cm-icon-cut: #e2ba2f;
+}
+
+#cm-root[data-theme="hufflepuff"] .cm-panel {
+    border-width: 2px;
+}
+
+#cm-root[data-theme="hufflepuff"] .cm-theme-meta-row {
+    color: #282824;
+    background: #e7deca;
+}
+
+#cm-root[data-theme="hufflepuff"] .cm-theme-meta {
+    border-top: 4px solid transparent;
+    border-image: repeating-linear-gradient(90deg, #e2ba2f 0 16px, #1c1e20 16px 22px) 1;
+}
+
+#cm-root[data-theme="hufflepuff"] .cm-textarea {
+    background:
+        repeating-linear-gradient(0deg, transparent 0 28px, rgb(28 30 32 / 7%) 28px 29px),
+        #f5f0e2 !important;
+    line-height: 29px !important;
+}
+
+#cm-root[data-theme="hufflepuff"] .cm-launcher {
+    --cm-icon-color: #1c1e20;
+    --cm-icon-cut: #e2ba2f;
+    border: 2px solid #1c1e20;
+    color: #1c1e20;
+    background: #e2ba2f;
+}
+
+/* Dark Mark */
+#cm-root[data-theme="darkmark"] {
+    --cm-bg: #d9d9d0;
+    --cm-bar: linear-gradient(145deg, #0e0f0f, #292d2a 54%, #111312);
+    --cm-editor: #d9d9d0;
+    --cm-text: #202420;
+    --cm-muted: #656d66;
+    --cm-border: #7c857e;
+    --cm-accent: #171b18;
+    --cm-accent-text: #9bc0a1;
+    --cm-danger: #7c313b;
+    --cm-radius: 2px;
+    --cm-font: Georgia, "Times New Roman", serif;
+    --cm-shadow: 0 24px 62px rgb(0 0 0 / 52%);
+    --cm-icon-color: #779b7c;
+    --cm-icon-cut: #202521;
+    --cm-icon-alt: #c9cec9;
+}
+
+#cm-root[data-theme="darkmark"] .cm-panel {
+    border-color: #788079;
+}
+
+#cm-root[data-theme="darkmark"] .cm-header {
+    min-height: 66px;
+    color: #e1e4df;
+}
+
+#cm-root[data-theme="darkmark"] .cm-title,
+#cm-root[data-theme="darkmark"] .cm-caption,
+#cm-root[data-theme="darkmark"] .cm-icon-button {
+    color: #e1e4df;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+#cm-root[data-theme="darkmark"] .cm-header-mark {
+    width: 46px;
+    height: 46px;
+    border: 1px solid #6f7971;
+    border-radius: 50%;
+    color: #779b7c;
+    background: radial-gradient(circle, rgb(101 135 108 / 16%), transparent 67%), #141715;
+}
+
+#cm-root[data-theme="darkmark"] .cm-header-mark .cm-theme-symbol {
+    width: 38px;
+    height: 38px;
+}
+
+#cm-root[data-theme="darkmark"] .cm-theme-meta-row {
+    color: #9bc0a1;
+    background: #171a18;
+}
+
+#cm-root[data-theme="darkmark"] .cm-theme-meta {
+    border-bottom-color: #59635b;
+}
+
+#cm-root[data-theme="darkmark"] .cm-textarea {
+    background:
+        repeating-linear-gradient(8deg, rgb(26 31 27 / 3%) 0 1px, transparent 1px 11px),
+        linear-gradient(120deg, rgb(255 255 255 / 20%), transparent 43%),
+        #d9d9d0 !important;
+}
+
+#cm-root[data-theme="darkmark"] .cm-footer {
+    background: #c8cbc4;
+}
+
+#cm-root[data-theme="darkmark"] .cm-save-button {
+    border: 1px solid #3f5845;
+    color: #9bc0a1;
+    background: #171b18;
+}
+
+#cm-root[data-theme="darkmark"] .cm-launcher {
+    --cm-icon-color: #779b7c;
+    --cm-icon-cut: #202521;
+    --cm-icon-alt: #c9cec9;
+    border: 2px solid #7c857e;
+    color: #779b7c;
+    background: #111312;
+}
+
+/* Tom Riddle's diary */
+#cm-root[data-theme="riddle"] {
+    --cm-bg: #e7dfcc;
+    --cm-bar: #1b1b19;
+    --cm-editor: #e7dfcc;
+    --cm-text: #26373c;
+    --cm-muted: #78766c;
+    --cm-border: #65655d;
+    --cm-accent: #292925;
+    --cm-accent-text: #d3d1c7;
+    --cm-danger: #7a3940;
+    --cm-radius: 5px 10px 10px 5px;
+    --cm-font: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    --cm-shadow: 10px 13px 0 #242521, 0 24px 58px rgb(0 0 0 / 46%);
+    --cm-icon-color: #b9b8ae;
+}
+
+#cm-root[data-theme="riddle"] .cm-panel {
+    border: 8px solid #171715;
+    border-left-width: 13px;
+}
+
+#cm-root[data-theme="riddle"] .cm-header {
+    min-height: 62px;
+    color: #d4d2c8;
+    background:
+        radial-gradient(circle at 20% 30%, rgb(255 255 255 / 5%), transparent 25%),
+        repeating-linear-gradient(9deg, rgb(255 255 255 / 2%) 0 1px, transparent 1px 7px),
+        #1b1b19;
+}
+
+#cm-root[data-theme="riddle"] .cm-header-mark {
+    width: 43px;
+    height: 43px;
+    border: 1px solid #707169;
+    color: #b9b8ae;
+    background: #11110f;
+    box-shadow: inset 0 0 0 3px #252521;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+#cm-root[data-theme="riddle"] .cm-title {
+    color: #d4d2c8;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+#cm-root[data-theme="riddle"] .cm-caption,
+#cm-root[data-theme="riddle"] .cm-icon-button {
+    color: #a5a49b;
+}
+
+#cm-root[data-theme="riddle"] .cm-theme-meta-row {
+    color: #384246;
+    background: #ddd4c0;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+#cm-root[data-theme="riddle"] .cm-textarea {
+    padding: 15px 18px 15px 36px !important;
+    background:
+        linear-gradient(90deg, transparent 0 23px, rgb(91 54 48 / 18%) 23px 24px, transparent 24px),
+        repeating-linear-gradient(0deg, transparent 0 25px, rgb(60 79 88 / 13%) 25px 26px),
+        radial-gradient(circle at 83% 23%, rgb(31 39 39 / 7%), transparent 16%),
+        #e7dfcc !important;
+    font-size: 14px !important;
+    line-height: 26px !important;
+}
+
+#cm-root[data-theme="riddle"] .cm-footer {
+    color: #aaa99f;
+    background:
+        repeating-linear-gradient(8deg, rgb(255 255 255 / 2%) 0 1px, transparent 1px 7px),
+        #1b1b19;
+}
+
+#cm-root[data-theme="riddle"] .cm-clear-button,
+#cm-root[data-theme="riddle"] .cm-save-button {
+    border: 1px solid #73746d;
+    border-radius: 2px;
+    color: #d3d1c7;
+    background: #292925;
+}
+
+#cm-root[data-theme="riddle"] .cm-launcher {
+    width: 46px;
+    height: 56px;
+    border: 2px solid #0f0f0e;
+    border-left-width: 6px;
+    border-radius: 2px 5px 5px 2px;
+    color: #9b9b91;
+    background:
+        repeating-linear-gradient(8deg, rgb(255 255 255 / 3%) 0 1px, transparent 1px 7px),
+        #1a1a18;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+#cm-root[data-theme="riddle"] .cm-launcher::after {
+    position: absolute;
+    inset: 6px;
+    border: 1px solid #5d5e58;
+    content: "";
+    pointer-events: none;
+}
+
+#cm-root[data-theme="riddle"] .cm-launcher .cm-theme-symbol {
+    position: relative;
+    z-index: 1;
+    font-size: 8px;
+    letter-spacing: 0.04em;
+}
+
+/* S.H.I.E.L.D. field terminal */
+#cm-root[data-theme="shield"] {
+    --cm-bg: #eef3f5;
+    --cm-bar: #11283d;
+    --cm-editor: #eef3f5;
+    --cm-text: #172b3a;
+    --cm-muted: #5f707c;
+    --cm-border: #8fa1ae;
+    --cm-accent: #c8333b;
+    --cm-accent-text: #ffffff;
+    --cm-danger: #c8333b;
+    --cm-radius: 0;
+    --cm-font: "Arial Narrow", Arial, sans-serif;
+    --cm-shadow: 0 23px 58px rgb(22 42 57 / 42%);
+    --cm-icon-color: #eef3f5;
+    --cm-icon-cut: #11283d;
+}
+
+#cm-root[data-theme="shield"] .cm-header {
+    min-height: 62px;
+}
+
+#cm-root[data-theme="shield"] .cm-header-mark {
+    width: 43px;
+    height: 45px;
+    color: #eef3f5;
+}
+
+#cm-root[data-theme="shield"] .cm-title,
+#cm-root[data-theme="shield"] .cm-caption,
+#cm-root[data-theme="shield"] .cm-icon-button {
+    color: #f3f7f9;
+    font-family: "Arial Narrow", Arial, sans-serif;
+    letter-spacing: 0.04em;
+}
+
+#cm-root[data-theme="shield"] .cm-theme-meta-row {
+    color: #dfe7ec;
+    background: #17364f;
+    font-family: "Arial Narrow", Arial, sans-serif;
+}
+
+#cm-root[data-theme="shield"] .cm-prism-strip {
+    display: block;
+    height: 4px;
+    background: linear-gradient(90deg, #d43a42 0 22%, #6f8798 22% 100%);
+}
+
+#cm-root[data-theme="shield"] .cm-textarea {
+    background:
+        linear-gradient(rgb(30 67 91 / 7%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(30 67 91 / 7%) 1px, transparent 1px),
+        #eef3f5 !important;
+    background-size: 22px 22px, 22px 22px, auto !important;
+}
+
+#cm-root[data-theme="shield"] .cm-footer {
+    background: #dbe3e8;
+}
+
+#cm-root[data-theme="shield"] .cm-save-button {
+    border-radius: 0;
+}
+
+#cm-root[data-theme="shield"] .cm-clear-button,
+#cm-root[data-theme="shield"] .cm-icon-button {
+    border-radius: 0;
+}
+
+#cm-root[data-theme="shield"] .cm-launcher {
+    --cm-icon-color: #f4f8fa;
+    --cm-icon-cut: #11283d;
+    border: 2px solid #d6e0e5;
+    border-radius: 0;
+    color: #f4f8fa;
+    background: #11283d;
+    clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+}
+
+/* Night City local pad */
+#cm-root[data-theme="nightcity"] {
+    --cm-bg: #eeeada;
+    --cm-bar: #f0e800;
+    --cm-editor: #eeeada;
+    --cm-text: #171b1d;
+    --cm-muted: #5f625d;
+    --cm-border: #101416;
+    --cm-accent: #f0e800;
+    --cm-accent-text: #111416;
+    --cm-danger: #ff315f;
+    --cm-radius: 0;
+    --cm-font: "Arial Narrow", Arial, sans-serif;
+    --cm-shadow: 0 24px 62px rgb(0 0 0 / 48%);
+    --cm-icon-color: #111416;
+}
+
+#cm-root[data-theme="nightcity"] .cm-panel {
+    border-width: 2px;
+}
+
+#cm-root[data-theme="nightcity"] .cm-header {
+    min-height: 60px;
+    color: #111416;
+}
+
+#cm-root[data-theme="nightcity"] .cm-header-mark {
+    --cm-icon-color: #f0e800;
+    width: 42px;
+    height: 35px;
+    color: #f0e800;
+    background: #111416;
+    clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+    font-family: Impact, "Arial Narrow", sans-serif;
+}
+
+#cm-root[data-theme="nightcity"] .cm-header-mark .cm-theme-symbol {
+    font-size: 12px;
+    letter-spacing: -0.03em;
+}
+
+#cm-root[data-theme="nightcity"] .cm-title,
+#cm-root[data-theme="nightcity"] .cm-caption,
+#cm-root[data-theme="nightcity"] .cm-icon-button {
+    color: #111416;
+    font-family: Impact, "Arial Narrow", sans-serif;
+    letter-spacing: 0.04em;
+}
+
+#cm-root[data-theme="nightcity"] .cm-icon-button:hover {
+    color: #111416;
+    background: rgb(17 20 22 / 12%);
+}
+
+#cm-root[data-theme="nightcity"] .cm-theme-meta-row {
+    color: #00d8d8;
+    background: #111416;
+    font-family: "Arial Narrow", Arial, sans-serif;
+}
+
+#cm-root[data-theme="nightcity"] .cm-theme-meta {
+    border-bottom-color: #00d8d8;
+}
+
+#cm-root[data-theme="nightcity"] .cm-prism-strip {
+    display: block;
+    height: 4px;
+    background: linear-gradient(90deg, #00d8d8 0 53%, #ff315f 53% 57%, #111416 57%);
+}
+
+#cm-root[data-theme="nightcity"] .cm-textarea {
+    background:
+        linear-gradient(90deg, rgb(0 216 216 / 7%) 1px, transparent 1px),
+        #eeeada !important;
+    background-size: 24px 24px, auto !important;
+    font-family: "Arial Narrow", Arial, sans-serif !important;
+    letter-spacing: 0.02em;
+}
+
+#cm-root[data-theme="nightcity"] .cm-footer {
+    border-top-color: #00d8d8;
+    background: #181c1e;
+}
+
+#cm-root[data-theme="nightcity"] .cm-status,
+#cm-root[data-theme="nightcity"] .cm-clear-button {
+    color: #00d8d8;
+}
+
+#cm-root[data-theme="nightcity"] .cm-status.is-dirty {
+    color: #ff315f;
+}
+
+#cm-root[data-theme="nightcity"] .cm-clear-button,
+#cm-root[data-theme="nightcity"] .cm-save-button,
+#cm-root[data-theme="nightcity"] .cm-icon-button {
+    border-radius: 0;
+}
+
+#cm-root[data-theme="nightcity"] .cm-save-button {
+    border: 1px solid #f0e800;
+    color: #111416;
+    background: #f0e800;
+}
+
+#cm-root[data-theme="nightcity"] .cm-launcher {
+    border: 2px solid #0d1011;
+    border-radius: 0;
+    color: #111416;
+    background: #f0e800;
+    clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+    font-family: Impact, "Arial Narrow", sans-serif;
+}
+
+#cm-root[data-theme="nightcity"] .cm-launcher .cm-theme-symbol {
+    font-size: 12px;
+    letter-spacing: -0.03em;
+}
+
 .cm-settings .cm-settings-body {
     display: flex;
     flex-direction: column;
@@ -896,5 +1734,10 @@
     #cm-root .cm-save-button {
         min-width: 44px;
         min-height: 44px;
+    }
+
+    #cm-root[data-theme="riddle"] .cm-launcher {
+        width: 48px;
+        height: 58px;
     }
 }
