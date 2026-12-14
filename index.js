@@ -9,6 +9,50 @@ const CLASSIC_GAMES = Object.freeze({
     gameboy: { clear: 'B · 비우기', save: 'A · 저장' },
 });
 
+// These ten designs use a fixed heading and a separate, live character label.
+const RECORD_THEMES = Object.freeze({
+    powerpuff: {
+        title: 'POWERPUFF GIRLS', caption: 'TOWNSVILLE // GIRLS ON DUTY',
+        tag: "TODAY'S MISSION", save: '저장!',
+    },
+    sims: {
+        title: 'LIVE MODE', caption: 'THE SIMS // ACTIVE HOUSEHOLD',
+        tag: 'SIM PROFILE', save: '저장',
+    },
+    pixel: {
+        title: 'CHARACTER_NOTE.TXT', caption: 'MEMO_OS // SLOT_01',
+        tag: 'QUEST LOG', save: 'SAVE',
+    },
+    modernwarfare: {
+        title: 'CHARPAD // FIELD NOTES', caption: 'TASK FORCE · OPERATOR DOSSIER',
+        role: 'CALLSIGN', save: 'SAVE INTEL',
+    },
+    hydra: {
+        title: 'HYDRA CENTRAL', caption: 'LEVEL OMEGA · COMPLIANCE RECORD',
+        role: 'ASSET', save: 'SEAL FILE',
+    },
+    biohazard: {
+        title: 'UMBRELLA CONTAINMENT', caption: 'BIOHAZARD RESEARCH TERMINAL',
+        role: 'SPECIMEN', save: 'LOG DATA',
+    },
+    halflife: {
+        title: 'BLACK MESA // HEV AUX', caption: 'ANOMALOUS MATERIALS LABORATORY',
+        role: 'PERSONNEL', save: 'ARCHIVE',
+    },
+    fallout: {
+        title: 'VAULT-TEC PERSONAL LOG', caption: 'OVERSEER APPROVED // VAULT 13',
+        role: 'RESIDENT', save: 'STORE LOG',
+    },
+    deadspace: {
+        title: 'RIG // PERSONAL LOG', caption: 'CONCORDANCE EXTRACTION CORP.',
+        role: 'CREW', save: 'SYNC RIG',
+    },
+    intothelight: {
+        title: 'INTO THE LIGHT', caption: 'OCCULT CASE NOTES',
+        role: 'CASE FILE', save: 'SEAL NOTE',
+    },
+});
+
 export const THEME_VALUES = Object.freeze([
     'st',
     'smoke',
@@ -287,6 +331,8 @@ async function mountUi() {
         dragHandle: document.querySelector('#cm-drag-handle'),
         title: document.querySelector('#cm-title'),
         caption: document.querySelector('#cm-caption'),
+        recordTag: document.querySelector('#cm-record-tag'),
+        recordName: document.querySelector('#cm-record-name'),
         textarea: document.querySelector('#cm-textarea'),
         lineNumbers: document.querySelector('#cm-line-numbers'),
         editorTab: document.querySelector('#cm-editor-tab'),
@@ -362,15 +408,42 @@ function updateAvailability(enabled) {
     refs.copy.disabled = !enabled;
 }
 
+export function getPanelHeading(theme, name, collapsed = false) {
+    const design = THEME_SET.has(theme) && RECORD_THEMES[theme];
+    if (!name) {
+        return { title: 'CHARPAD', caption: '개별 캐릭터 채팅을 선택해 주세요.', owner: '' };
+    }
+    if (!design) {
+        return { title: `${name} 메모`, caption: '', owner: '' };
+    }
+
+    const owner = design.role ? `${design.role} // ${name}` : name;
+    return { title: design.title, caption: collapsed ? owner : design.caption, owner };
+}
+
+// Updating labels must never reload the textarea or clear a pending edit.
+function updatePanelHeading() {
+    const { title, caption, owner } = getPanelHeading(settings.theme, currentIdentity?.name, settings.collapsed);
+    refs.title.textContent = title;
+    refs.caption.textContent = caption;
+    refs.panel.setAttribute('aria-label', owner ? `${title} · ${owner}` : '캐릭터별 메모장');
+    if (refs.owner) {
+        refs.owner.textContent = owner;
+        refs.owner.title = owner;
+    }
+    if (currentIdentity) {
+        refs.textarea.placeholder = `${currentIdentity.name}에 관해 기억해둘 내용을 적어두세요...`;
+    }
+}
+
 function loadIdentity(identity) {
     currentIdentity = identity;
     dirty = false;
     refs.status.classList.remove('is-dirty');
     refs.dirtyDot.classList.remove('is-active');
 
+    updatePanelHeading();
     if (!identity) {
-        refs.title.textContent = 'CHARPAD';
-        refs.caption.textContent = '개별 캐릭터 채팅을 선택해 주세요.';
         refs.textarea.value = '';
         refs.textarea.placeholder = '그룹 채팅과 캐릭터 미선택 화면에서는 메모를 사용할 수 없습니다.';
         refs.status.textContent = '캐릭터 없음';
@@ -381,9 +454,6 @@ function loadIdentity(identity) {
     }
 
     const note = settings.notes[identity.key];
-    refs.title.textContent = `${identity.name} 메모`;
-    refs.caption.textContent = '';
-    refs.textarea.placeholder = `${identity.name}에 관해 기억해둘 내용을 적어두세요...`;
     refs.textarea.value = note?.text ?? '';
     refs.status.textContent = note?.updatedAt ? `저장됨 · ${formatSavedTime(note.updatedAt)}` : '새 메모';
     updateAvailability(true);
@@ -426,7 +496,7 @@ function syncCharacter({ promptOnChange = true } = {}) {
     if (identity?.key === currentIdentity?.key) {
         if (identity && identity.name !== currentIdentity.name) {
             currentIdentity = identity;
-            refs.title.textContent = `${identity.name} 메모`;
+            updatePanelHeading();
             updateEditorTab();
         }
         return;
@@ -452,7 +522,27 @@ function applyTheme(theme) {
     refs.panel.dataset.theme = nextTheme;
     refs.root.classList.toggle('cm-classic-game', Boolean(game));
     refs.clear.textContent = game?.clear ?? '비우기';
-    refs.save.textContent = game?.save ?? '저장';
+    const design = RECORD_THEMES[nextTheme];
+    refs.root.classList.toggle('cm-record', Boolean(design));
+    refs.root.classList.toggle('cm-tagged', Boolean(design?.tag));
+    refs.root.classList.toggle('cm-inset', Boolean(design?.role));
+    refs.recordTag.textContent = design?.tag ?? '';
+    if (refs.owner) {
+        refs.owner.textContent = '';
+        refs.owner.removeAttribute('title');
+    }
+    refs.owner = design?.role
+        ? refs.root.querySelector(`.cm-meta-${nextTheme} .cm-owner`)
+        : design?.tag ? refs.recordName : null;
+    refs.save.textContent = design?.save ?? game?.save ?? '저장';
+    if (design) {
+        refs.save.title = '메모 저장 (Ctrl+S)';
+        refs.save.setAttribute('aria-label', `${design.save} · 메모 저장`);
+    } else {
+        refs.save.removeAttribute('title');
+        refs.save.removeAttribute('aria-label');
+    }
+    updatePanelHeading();
     if (game) {
         refs.clear.title = '현재 캐릭터의 메모 비우기';
         refs.clear.setAttribute('aria-label', `${game.clear} · 메모 비우기`);
@@ -467,6 +557,7 @@ function applyTheme(theme) {
 
 function applyCollapsedState() {
     refs.panel.classList.toggle('is-collapsed', settings.collapsed);
+    updatePanelHeading();
     const icon = refs.collapse.querySelector('i');
     if (icon) {
         icon.className = settings.collapsed ? 'fa-solid fa-window-maximize' : 'fa-solid fa-window-minimize';
