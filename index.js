@@ -1,6 +1,14 @@
 const MODULE_NAME = 'character_memo';
 const EXTENSION_PATH = 'third-party/SillyTavern-CharacterMemo';
 
+const CLASSIC_GAMES = Object.freeze({
+    galaga: { clear: 'RESET', save: 'FIRE / 저장' },
+    pacman: { clear: 'GAME RESET', save: '저장' },
+    bubble: { clear: '방울 비우기', save: 'POP! 저장' },
+    mines: { clear: '새 게임', save: '저장' },
+    gameboy: { clear: 'B · 비우기', save: 'A · 저장' },
+});
+
 export const THEME_VALUES = Object.freeze([
     'st',
     'smoke',
@@ -34,6 +42,7 @@ export const THEME_VALUES = Object.freeze([
     'fallout',
     'deadspace',
     'intothelight',
+    ...Object.keys(CLASSIC_GAMES),
 ]);
 
 const THEME_SET = new Set(THEME_VALUES);
@@ -437,9 +446,20 @@ function syncCharacter({ promptOnChange = true } = {}) {
 
 function applyTheme(theme) {
     const nextTheme = THEME_SET.has(theme) ? theme : 'st';
+    const game = CLASSIC_GAMES[nextTheme];
     settings.theme = nextTheme;
     refs.root.dataset.theme = nextTheme;
     refs.panel.dataset.theme = nextTheme;
+    refs.root.classList.toggle('cm-classic-game', Boolean(game));
+    refs.clear.textContent = game?.clear ?? '비우기';
+    refs.save.textContent = game?.save ?? '저장';
+    if (game) {
+        refs.clear.title = '현재 캐릭터의 메모 비우기';
+        refs.clear.setAttribute('aria-label', `${game.clear} · 메모 비우기`);
+    } else {
+        refs.clear.removeAttribute('title');
+        refs.clear.removeAttribute('aria-label');
+    }
     if (refs.themeSelect) {
         refs.themeSelect.value = nextTheme;
     }

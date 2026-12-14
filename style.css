@@ -3100,3 +3100,902 @@
         height: 58px;
     }
 }
+
+/* Classic games share the real editor, status, and controls. */
+#cm-root .cm-game-banner,
+#cm-root .cm-mine-decor {
+    display: none;
+}
+
+#cm-root.cm-classic-game .cm-default-header-icon,
+#cm-root.cm-classic-game .cm-default-launcher-icon {
+    display: none;
+}
+
+#cm-root.cm-classic-game .cm-theme-meta {
+    display: block;
+    border-bottom: 0;
+}
+
+#cm-root[data-theme="galaga"] .cm-symbol-galaga,
+#cm-root[data-theme="pacman"] .cm-symbol-pacman,
+#cm-root[data-theme="bubble"] .cm-symbol-bubble,
+#cm-root[data-theme="mines"] .cm-symbol-mines,
+#cm-root[data-theme="gameboy"] .cm-symbol-gameboy {
+    display: block;
+}
+
+#cm-root[data-theme="galaga"] .cm-meta-galaga,
+#cm-root[data-theme="pacman"] .cm-meta-pacman,
+#cm-root[data-theme="bubble"] .cm-meta-bubble,
+#cm-root[data-theme="mines"] .cm-meta-mines,
+#cm-root[data-theme="gameboy"] .cm-meta-gameboy {
+    display: flex;
+}
+
+#cm-root.cm-classic-game .cm-panel,
+#cm-root.cm-classic-game .cm-panel *,
+#cm-root.cm-classic-game .cm-launcher {
+    box-sizing: border-box;
+}
+
+#cm-root.cm-classic-game .cm-panel {
+    border-width: 3px;
+    text-shadow: none;
+}
+
+#cm-root.cm-classic-game .cm-panel:not(.is-collapsed) {
+    container-type: size;
+}
+
+#cm-root.cm-classic-game .cm-launcher {
+    border: 3px solid var(--cm-border);
+    border-radius: var(--cm-radius);
+    background: var(--cm-bar);
+}
+
+#cm-root.cm-classic-game .cm-launcher .cm-theme-symbol {
+    width: 36px;
+    height: 36px;
+}
+
+#cm-root.cm-classic-game .cm-header {
+    min-height: 68px;
+    gap: 10px;
+    padding: 9px 9px 9px 11px;
+    border-bottom-width: 2px;
+}
+
+#cm-root.cm-classic-game .cm-header-mark {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    color: var(--cm-accent);
+}
+
+#cm-root.cm-classic-game .cm-header-mark .cm-theme-symbol {
+    width: 43px;
+    height: 43px;
+    overflow: visible;
+}
+
+#cm-root.cm-classic-game .cm-title-group::before {
+    content: var(--cm-game-kicker, none);
+    display: block;
+    margin-bottom: 4px;
+    color: var(--cm-kicker-color, var(--cm-muted));
+    font-size: 8px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: .09em;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+#cm-root.cm-classic-game .cm-title {
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+#cm-root.cm-classic-game .cm-caption {
+    color: var(--cm-kicker-color, var(--cm-muted));
+}
+
+#cm-root.cm-classic-game .cm-header-actions {
+    gap: 4px;
+}
+
+#cm-root.cm-classic-game .cm-icon-button {
+    width: 27px;
+    height: 27px;
+    border: 1px solid currentColor;
+    border-radius: 0;
+    font-size: 14px;
+}
+
+#cm-root.cm-classic-game .cm-theme-meta-row {
+    position: relative;
+    min-height: 29px;
+    font-size: 8px;
+    font-weight: 900;
+    background: var(--cm-bg);
+}
+
+#cm-root.cm-classic-game .cm-prism-strip {
+    display: block;
+    flex: none;
+    height: 7px;
+}
+
+#cm-root.cm-classic-game .cm-editor-wrap {
+    position: relative;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+
+#cm-root.cm-classic-game .cm-game-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 13px 6px;
+    color: var(--cm-muted);
+    user-select: none;
+    pointer-events: none;
+    font-size: 9px;
+    line-height: 1.2;
+}
+
+#cm-root.cm-classic-game .cm-game-banner::before {
+    content: var(--cm-game-tag);
+    padding: 5px 9px;
+    color: var(--cm-accent-text);
+    background: var(--cm-accent);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: .07em;
+    white-space: nowrap;
+}
+
+#cm-root.cm-classic-game .cm-game-banner::after {
+    content: var(--cm-game-extra);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: 800;
+}
+
+#cm-root.cm-classic-game .cm-textarea {
+    padding: 6px 14px 15px !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    line-height: 1.58 !important;
+    caret-color: var(--cm-text);
+}
+
+#cm-root.cm-classic-game .cm-footer {
+    padding: 8px 10px;
+    border-top-width: 2px;
+}
+
+#cm-root.cm-classic-game .cm-clear-button,
+#cm-root.cm-classic-game .cm-save-button {
+    flex: none;
+    min-height: 33px;
+    padding: 0 12px;
+    border-radius: 0;
+    font-size: 11px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+#cm-root.cm-classic-game .cm-clear-button {
+    border-color: var(--cm-muted);
+}
+
+#cm-root.cm-classic-game .cm-save-button {
+    border-color: var(--cm-accent);
+}
+
+#cm-root.cm-classic-game .cm-status {
+    font-size: 10px;
+}
+
+#cm-root.cm-classic-game button:enabled:hover {
+    filter: brightness(1.1);
+}
+
+#cm-root.cm-classic-game button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+
+/* Galaga */
+#cm-root[data-theme="galaga"] {
+    --cm-bg: #05061a;
+    --cm-bar: #020315;
+    --cm-editor: #06071d;
+    --cm-text: #f3f7ff;
+    --cm-muted: #81a8ef;
+    --cm-border: #596ddd;
+    --cm-accent: #ff4059;
+    --cm-accent-text: #fff;
+    --cm-danger: #ff737d;
+    --cm-radius: 2px;
+    --cm-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --cm-shadow: 10px 12px 0 rgb(5 7 8 / 34%), 0 26px 70px rgb(0 0 0 / 43%);
+    --cm-game-kicker: "NAMCO GALACTIC DEFENSE // FIGHTER 01";
+    --cm-game-tag: "FIGHTER READY";
+    --cm-game-extra: "STAGE 01";
+}
+
+#cm-root[data-theme="galaga"] .cm-header,
+#cm-root[data-theme="galaga"] .cm-editor-wrap {
+    background-image: radial-gradient(circle, rgb(255 255 255 / 68%) 0 1px, transparent 1.5px), radial-gradient(circle, rgb(102 174 255 / 45%) 0 1px, transparent 1.5px);
+    background-position: 0 0, 13px 17px;
+    background-size: 39px 39px, 47px 47px;
+}
+
+#cm-root[data-theme="galaga"] .cm-header-mark {
+    border: 1px solid #5169d9;
+    background: #080a25;
+    box-shadow: inset 0 0 12px rgb(70 107 255 / 25%);
+}
+
+#cm-root[data-theme="galaga"] .cm-title {
+    text-shadow: 2px 0 #ff4059, -2px 0 #35cddd;
+    letter-spacing: .04em;
+}
+
+#cm-root[data-theme="galaga"] .cm-theme-meta-row {
+    color: #ff4059;
+    border-bottom: 1px solid #3345a5;
+    background: #030417;
+}
+
+#cm-root[data-theme="galaga"] .cm-prism-strip {
+    height: 9px;
+    background: radial-gradient(circle at 50% 45%, #f7f8ff 0 2px, transparent 2.5px) 0 0 / 25px 9px, linear-gradient(90deg, #ff4059, #4c67ff 48%, #29c7d7);
+}
+
+#cm-root[data-theme="galaga"] .cm-game-banner::before {
+    color: #071119;
+    background: #37d5df;
+}
+
+#cm-root[data-theme="galaga"] .cm-game-banner::after {
+    color: #ff4059;
+}
+
+#cm-root[data-theme="galaga"] .cm-textarea {
+    color: #e9f5ff !important;
+    caret-color: #ff4059;
+}
+
+#cm-root[data-theme="galaga"] .cm-footer {
+    border-top-color: #5368d7;
+}
+
+#cm-root[data-theme="galaga"] .cm-save-button {
+    background: #cf263f;
+    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+/* Pac-Man */
+#cm-root[data-theme="pacman"] {
+    --cm-bg: #030303;
+    --cm-bar: #050505;
+    --cm-editor: #f1f1e9;
+    --cm-text: #18191b;
+    --cm-muted: #174ac9;
+    --cm-border: #071576;
+    --cm-accent: #ffd929;
+    --cm-accent-text: #171717;
+    --cm-danger: #ff737d;
+    --cm-radius: 0;
+    --cm-font: ui-monospace, Consolas, monospace;
+    --cm-shadow: 8px 8px 0 #020202, 0 28px 70px rgb(0 0 0 / 50%);
+    --cm-game-kicker: "MAZE CHASE // PLAYER ONE";
+    --cm-kicker-color: #ff7795;
+    --cm-game-tag: "READY!";
+    --cm-game-extra: "●  ●  ●  ●";
+}
+
+#cm-root[data-theme="pacman"] .cm-panel {
+    border-width: 4px;
+}
+
+#cm-root[data-theme="pacman"] .cm-header {
+    border-bottom: 3px solid #174ac9;
+    background: linear-gradient(90deg, transparent 12px, #174ac9 12px 15px, transparent 15px calc(100% - 15px), #174ac9 calc(100% - 15px) calc(100% - 12px), transparent calc(100% - 12px)), #050505;
+}
+
+#cm-root[data-theme="pacman"] .cm-header-mark,
+#cm-root[data-theme="pacman"] .cm-launcher {
+    border: 2px solid #174ac9;
+    background: #000;
+}
+
+#cm-root[data-theme="pacman"] .cm-title,
+#cm-root[data-theme="pacman"] .cm-icon-button {
+    color: #ffd929;
+    border-color: #174ac9;
+}
+
+#cm-root[data-theme="pacman"] .cm-meta-pacman span:first-child,
+#cm-root[data-theme="pacman"] .cm-status {
+    color: #ff7795;
+}
+
+#cm-root[data-theme="pacman"] .cm-meta-pacman span:last-child {
+    color: #ffd929;
+}
+
+#cm-root[data-theme="pacman"] .cm-prism-strip {
+    height: 10px;
+    background: radial-gradient(circle, #ffe8a8 0 2px, transparent 2.4px) 0 0 / 17px 10px, #030303;
+}
+
+#cm-root[data-theme="pacman"] .cm-editor-wrap {
+    margin: 0 7px;
+    border-inline: 4px solid #174ac9;
+    background: linear-gradient(90deg, transparent 0 24%, rgb(23 74 201 / 8%) 24% 25%, transparent 25% 74%, rgb(23 74 201 / 8%) 74% 75%, transparent 75%), linear-gradient(0deg, transparent 0 31%, rgb(23 74 201 / 8%) 31% 32%, transparent 32% 67%, rgb(23 74 201 / 8%) 67% 68%, transparent 68%), #f1f1e9;
+}
+
+#cm-root[data-theme="pacman"] .cm-game-banner::before {
+    border-radius: 999px 0 0 999px;
+    color: #141414;
+}
+
+#cm-root[data-theme="pacman"] .cm-game-banner::after {
+    letter-spacing: .17em;
+}
+
+#cm-root[data-theme="pacman"] .cm-footer {
+    border-top-color: #174ac9;
+    background: #030303;
+}
+
+#cm-root[data-theme="pacman"] .cm-clear-button {
+    color: #6f9cff;
+}
+
+#cm-root[data-theme="pacman"] .cm-save-button {
+    color: #111;
+}
+
+/* Bubble Bobble */
+#cm-root[data-theme="bubble"] {
+    --cm-bg: #dff8fb;
+    --cm-bar: #45b8da;
+    --cm-editor: #edfdff;
+    --cm-text: #174c5f;
+    --cm-muted: #397c91;
+    --cm-border: #1687aa;
+    --cm-accent: #54cd65;
+    --cm-accent-text: #103f2b;
+    --cm-danger: #a82e37;
+    --cm-radius: 18px;
+    --cm-font: "Trebuchet MS", Arial, sans-serif;
+    --cm-shadow: 0 9px 0 rgb(12 117 153 / 26%), 0 28px 70px rgb(0 0 0 / 32%);
+    --cm-game-kicker: "BUBBLE CAVE // BUB & BOB";
+    --cm-kicker-color: #eaffff;
+    --cm-game-tag: "POP! POP!";
+    --cm-game-extra: "BUBBLES · 07";
+}
+
+#cm-root[data-theme="bubble"] .cm-header {
+    min-height: 72px;
+    border-bottom: 3px solid #0f83a7;
+    background: radial-gradient(circle at 12% 35%, rgb(255 255 255 / 45%) 0 7px, transparent 8px), radial-gradient(circle at 78% 25%, rgb(255 255 255 / 32%) 0 10px, transparent 11px), linear-gradient(135deg, #58d6e5, #3ba5d7);
+}
+
+#cm-root[data-theme="bubble"] .cm-header-mark {
+    border: 3px solid rgb(255 255 255 / 80%);
+    border-radius: 50%;
+    background: rgb(230 255 255 / 58%);
+    box-shadow: inset 5px 5px 0 rgb(255 255 255 / 42%);
+}
+
+#cm-root[data-theme="bubble"] .cm-launcher {
+    border-radius: 50%;
+    background: linear-gradient(135deg, #58d6e5, #3ba5d7);
+}
+
+#cm-root[data-theme="bubble"] .cm-title {
+    color: #fff;
+    text-shadow: 0 2px #1687aa;
+}
+
+#cm-root[data-theme="bubble"] .cm-icon-button {
+    color: #fff;
+    border-color: rgb(255 255 255 / 80%);
+    border-radius: 50%;
+}
+
+#cm-root[data-theme="bubble"] .cm-theme-meta-row {
+    color: #246d82;
+    border-bottom: 1px solid #75cedd;
+}
+
+#cm-root[data-theme="bubble"] .cm-prism-strip {
+    height: 8px;
+    background: linear-gradient(90deg, #ef5564 0 16.6%, #f19c3f 16.6% 33.2%, #f2db4e 33.2% 49.8%, #56cc69 49.8% 66.4%, #47aee2 66.4% 83%, #9d75d9 83%);
+}
+
+#cm-root[data-theme="bubble"] .cm-editor-wrap {
+    background: radial-gradient(circle at 20px 20px, transparent 0 10px, rgb(68 174 205 / 13%) 10px 12px, transparent 12.5px) 0 0 / 70px 70px, radial-gradient(circle at 14px 14px, rgb(255 255 255 / 70%) 0 3px, transparent 3.5px) 25px 22px / 83px 83px, #edfdff;
+}
+
+#cm-root[data-theme="bubble"] .cm-game-banner::before {
+    color: #fff;
+    border: 2px solid #23944c;
+    border-radius: 999px;
+    box-shadow: inset 0 3px rgb(255 255 255 / 28%);
+}
+
+#cm-root[data-theme="bubble"] .cm-game-banner::after {
+    color: #3b93ad;
+}
+
+#cm-root[data-theme="bubble"] .cm-footer {
+    border-top-color: #76cfdf;
+    background: #d7f5f8;
+}
+
+#cm-root[data-theme="bubble"] .cm-clear-button {
+    border-radius: 999px;
+    color: #287b97;
+    border-color: #55b6d3;
+    background: rgb(255 255 255 / 48%);
+}
+
+#cm-root[data-theme="bubble"] .cm-save-button {
+    border-radius: 999px;
+    color: #fff;
+    border: 2px solid #278f48;
+    background: #51c965;
+    box-shadow: inset 0 3px rgb(255 255 255 / 25%);
+}
+
+/* Minesweeper. The only grid lives outside the editable safe area. */
+#cm-root[data-theme="mines"] {
+    --cm-bg: #c0c0c0;
+    --cm-bar: #000080;
+    --cm-editor: #d5d5d5;
+    --cm-text: #111;
+    --cm-muted: #454545;
+    --cm-border: #808080;
+    --cm-accent: #c0c0c0;
+    --cm-accent-text: #111;
+    --cm-danger: #a60000;
+    --cm-radius: 0;
+    --cm-font: "MS Sans Serif", Tahoma, Arial, sans-serif;
+    --cm-shadow: inset 3px 3px #fff, inset -3px -3px #6d6d6d, 8px 9px 0 rgb(0 0 0 / 38%), 0 25px 65px rgb(0 0 0 / 35%);
+    --cm-game-tag: "OPEN SAFE AREA";
+    --cm-game-extra: "1  2  3  ⚑";
+    --cm-kicker-color: #fff;
+    --cm-raised: inset 2px 2px #fff, inset -2px -2px #666;
+    --cm-tile: 24px;
+}
+
+#cm-root[data-theme="mines"] .cm-panel {
+    padding: 4px;
+    border: 0;
+}
+
+#cm-root[data-theme="mines"] .cm-header {
+    min-height: 42px;
+    padding: 5px 5px 5px 7px;
+    border: 0;
+}
+
+#cm-root[data-theme="mines"] .cm-header-mark {
+    width: 31px;
+    height: 31px;
+    background: #c0c0c0;
+    box-shadow: var(--cm-raised);
+}
+
+#cm-root[data-theme="mines"] .cm-launcher {
+    border: 3px outset #eee;
+    background: #c0c0c0;
+}
+
+#cm-root[data-theme="mines"] .cm-header-mark .cm-theme-symbol {
+    width: 24px;
+    height: 24px;
+}
+
+#cm-root[data-theme="mines"] .cm-title {
+    color: #fff;
+    font-size: 13px;
+}
+
+#cm-root[data-theme="mines"] .cm-header-actions {
+    gap: 2px;
+}
+
+#cm-root[data-theme="mines"] .cm-icon-button {
+    width: 25px;
+    height: 25px;
+    color: #111;
+    border: 0;
+    background: #c0c0c0;
+    box-shadow: var(--cm-raised);
+}
+
+#cm-root[data-theme="mines"] .cm-theme-meta-row {
+    min-height: 52px;
+    margin: 6px 6px 0;
+    padding: 8px 9px;
+    box-shadow: inset 2px 2px #777, inset -2px -2px #fff;
+}
+
+#cm-root[data-theme="mines"] .cm-meta-mines span {
+    min-width: 52px;
+    padding: 4px 6px;
+    color: #ff2929;
+    background: #111;
+    font: 900 18px/1 ui-monospace, Consolas, monospace;
+    letter-spacing: .08em;
+    text-align: center;
+}
+
+#cm-root[data-theme="mines"] .cm-meta-mines::after {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    color: #111;
+    background: #c0c0c0;
+    box-shadow: var(--cm-raised);
+    content: "☺";
+    font-size: 20px;
+    transform: translate(-50%, -50%);
+}
+
+#cm-root[data-theme="mines"] .cm-prism-strip {
+    display: none;
+}
+
+#cm-root[data-theme="mines"] .cm-editor-wrap {
+    margin: 6px;
+    padding: calc(var(--cm-tile) + 4px);
+    border: 3px solid;
+    border-color: #777 #fff #fff #777;
+    background: #c0c0c0;
+}
+
+#cm-root[data-theme="mines"] .cm-mine-decor {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: var(--cm-tile) 1fr var(--cm-tile);
+    grid-template-rows: var(--cm-tile) 1fr var(--cm-tile);
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+}
+
+#cm-root[data-theme="mines"] .cm-mine-decor span {
+    display: flex;
+    min-height: 0;
+    min-width: 0;
+}
+
+#cm-root[data-theme="mines"] .cm-mine-top,
+#cm-root[data-theme="mines"] .cm-mine-bottom {
+    grid-column: 1 / -1;
+}
+
+#cm-root[data-theme="mines"] .cm-mine-left,
+#cm-root[data-theme="mines"] .cm-mine-right {
+    flex-direction: column;
+}
+
+#cm-root[data-theme="mines"] .cm-mine-right {
+    grid-column: 3;
+}
+
+#cm-root[data-theme="mines"] .cm-mine-decor span::before,
+#cm-root[data-theme="mines"] .cm-mine-decor span::after {
+    content: "";
+    flex: 1 1 0;
+    background-image: linear-gradient(#fff 2px, transparent 2px calc(100% - 2px), #707070 calc(100% - 2px)), linear-gradient(90deg, #fff 2px, transparent 2px calc(100% - 2px), #707070 calc(100% - 2px));
+    background-size: var(--cm-tile) var(--cm-tile);
+    background-repeat: round;
+}
+
+#cm-root[data-theme="mines"] .cm-mine-decor .cm-mine-top::before {
+    flex: 0 0 var(--cm-tile);
+}
+
+#cm-root[data-theme="mines"] .cm-mine-decor .cm-mine-bottom::before {
+    flex: 0 0 calc(2 * var(--cm-tile));
+}
+
+#cm-root[data-theme="mines"] .cm-mine-decor b {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--cm-tile);
+    height: var(--cm-tile);
+    color: #0000c9;
+    box-shadow: var(--cm-raised);
+    font: 900 14px/1 Tahoma, Arial, sans-serif;
+}
+
+#cm-root[data-theme="mines"] .cm-mine-top b:nth-child(2),
+#cm-root[data-theme="mines"] .cm-mine-bottom b:first-child {
+    color: #087b08;
+}
+
+#cm-root[data-theme="mines"] .cm-mine-right b {
+    color: #d00000;
+}
+
+#cm-root[data-theme="mines"] .cm-mine-top b:last-child,
+#cm-root[data-theme="mines"] .cm-mine-bottom b:last-child {
+    order: 1;
+    color: #d00000;
+    font-size: 16px;
+}
+
+#cm-root[data-theme="mines"] .cm-game-banner {
+    padding: 9px 10px 5px;
+    border: 2px solid;
+    border-color: #777 #fff transparent #777;
+    background: var(--cm-editor);
+}
+
+#cm-root[data-theme="mines"] .cm-game-banner::before {
+    color: #000080;
+    box-shadow: var(--cm-raised);
+}
+
+#cm-root[data-theme="mines"] .cm-game-banner::after {
+    color: #008000;
+    font-weight: 900;
+}
+
+#cm-root[data-theme="mines"] .cm-textarea {
+    padding: 7px 11px 12px !important;
+    border: 2px solid #fff !important;
+    border-top: 0 !important;
+    border-left-color: #777 !important;
+    background: var(--cm-editor) !important;
+    font-family: Tahoma, Arial, sans-serif !important;
+    line-height: 1.62 !important;
+}
+
+#cm-root[data-theme="mines"] .cm-footer {
+    margin: 0 6px 6px;
+    border: 0;
+    background: #c0c0c0;
+}
+
+#cm-root[data-theme="mines"] .cm-clear-button,
+#cm-root[data-theme="mines"] .cm-save-button {
+    border: 0;
+    color: #111;
+    background: #c0c0c0;
+    box-shadow: var(--cm-raised);
+}
+
+#cm-root[data-theme="mines"] .cm-panel button:active {
+    box-shadow: inset 2px 2px #666, inset -2px -2px #fff;
+}
+
+#cm-root[data-theme="mines"] .cm-status {
+    color: #333;
+}
+
+/* Game Boy */
+#cm-root[data-theme="gameboy"] {
+    --cm-bg: #c6c6bc;
+    --cm-bar: #c6c6bc;
+    --cm-editor: #a8b47a;
+    --cm-text: #24351e;
+    --cm-muted: #514f5b;
+    --cm-border: #77786f;
+    --cm-accent: #a72d67;
+    --cm-accent-text: #fff;
+    --cm-danger: #8d1831;
+    --cm-radius: 20px 20px 30px 20px;
+    --cm-font: Arial, sans-serif;
+    --cm-shadow: 8px 10px 0 #6e7069, 0 28px 70px rgb(0 0 0 / 35%);
+    --cm-game-kicker: "DOT MATRIX WITH STEREO SOUND";
+    --cm-kicker-color: #3f4d8b;
+    --cm-game-tag: "MEMO MODE";
+    --cm-game-extra: "BATTERY · OK";
+}
+
+#cm-root[data-theme="gameboy"] .cm-header {
+    min-height: 65px;
+    border: 0;
+}
+
+#cm-root[data-theme="gameboy"] .cm-header-mark {
+    border: 2px solid #676871;
+    border-radius: 5px;
+    background: #b4b5ad;
+    box-shadow: inset 2px 2px rgb(255 255 255 / 45%);
+}
+
+#cm-root[data-theme="gameboy"] .cm-launcher {
+    border-radius: 6px 6px 14px 6px;
+}
+
+#cm-root[data-theme="gameboy"] .cm-title-group::before {
+    font-style: italic;
+    letter-spacing: .05em;
+}
+
+#cm-root[data-theme="gameboy"] .cm-title {
+    color: #333445;
+    font-style: italic;
+    letter-spacing: -.02em;
+}
+
+#cm-root[data-theme="gameboy"] .cm-icon-button {
+    width: 25px;
+    height: 25px;
+    border-color: #77786f;
+    border-radius: 50%;
+    color: #55565c;
+    background: #b8b9b0;
+    box-shadow: inset 1px 1px rgb(255 255 255 / 58%);
+}
+
+#cm-root[data-theme="gameboy"] .cm-theme-meta-row {
+    min-height: 23px;
+    padding: 3px 14px 5px;
+    color: #514f68;
+    font-style: italic;
+}
+
+#cm-root[data-theme="gameboy"] .cm-prism-strip {
+    margin: 0 14px;
+    background: linear-gradient(#4a4e8b 0 28%, #c03c76 28% 58%, #4a4e8b 58% 78%, #c03c76 78%);
+}
+
+#cm-root[data-theme="gameboy"] .cm-editor-wrap {
+    margin: 7px 13px 0;
+    border: 13px solid #4b4a54;
+    border-radius: 8px 8px 24px 8px;
+    background: linear-gradient(rgb(36 53 30 / 7%) 1px, transparent 1px), linear-gradient(90deg, rgb(36 53 30 / 7%) 1px, transparent 1px), #a8b47a;
+    background-size: 6px 6px;
+    box-shadow: inset 0 0 14px rgb(42 55 31 / 30%);
+}
+
+#cm-root[data-theme="gameboy"] .cm-game-banner {
+    padding: 10px 9px 5px;
+    font: 900 8px/1 ui-monospace, Consolas, monospace;
+}
+
+#cm-root[data-theme="gameboy"] .cm-game-banner::before {
+    padding: 4px 7px;
+    color: #a8b47a;
+    background: #2e4227;
+}
+
+#cm-root[data-theme="gameboy"] .cm-game-banner::after {
+    color: #33472b;
+    font-weight: 900;
+}
+
+#cm-root[data-theme="gameboy"] .cm-textarea {
+    color: #263820 !important;
+    font: 700 13px/1.55 ui-monospace, Consolas, monospace !important;
+    caret-color: #263820;
+}
+
+#cm-root[data-theme="gameboy"] .cm-footer {
+    min-height: 76px;
+    padding: 8px 17px 12px;
+    border-top: 0;
+}
+
+#cm-root[data-theme="gameboy"] .cm-clear-button,
+#cm-root[data-theme="gameboy"] .cm-save-button {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #f4ddea;
+    background: #9f2860;
+    box-shadow: inset 3px 3px rgb(255 255 255 / 18%), 2px 3px 0 #6e1b43;
+    font-size: 8px;
+}
+
+#cm-root[data-theme="gameboy"] .cm-save-button {
+    transform: translateY(-5px);
+}
+
+#cm-root[data-theme="gameboy"] .cm-status {
+    color: #51524d;
+    font-size: 9px;
+    text-align: center;
+}
+
+#cm-root[data-theme="gameboy"] .cm-status::before {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #bd2842;
+    box-shadow: 0 0 5px rgb(189 40 66 / 65%);
+    content: "";
+}
+
+#cm-root.cm-classic-game .cm-status.is-dirty {
+    color: var(--cm-danger);
+}
+
+/* Keep a usable writing area in the smallest resizable window. */
+@container (max-height: 320px) {
+    #cm-root.cm-classic-game .cm-editor-wrap {
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    #cm-root.cm-classic-game .cm-game-banner {
+        display: none;
+    }
+
+    #cm-root[data-theme="mines"] .cm-editor-wrap {
+        --cm-tile: 18px;
+        padding: var(--cm-tile);
+    }
+
+    #cm-root[data-theme="mines"] .cm-textarea {
+        border-top: 2px solid #777 !important;
+    }
+
+    #cm-root[data-theme="gameboy"] .cm-editor-wrap {
+        border-width: 7px;
+    }
+}
+
+@container (max-height: 270px) {
+    #cm-root[data-theme="mines"] .cm-theme-meta-row {
+        min-height: 36px;
+        margin-top: 3px;
+        padding-block: 4px;
+    }
+
+    #cm-root[data-theme="mines"] .cm-editor-wrap {
+        margin-block: 3px;
+    }
+
+    #cm-root[data-theme="mines"] .cm-textarea {
+        padding-block: 4px !important;
+    }
+
+    #cm-root[data-theme="mines"] .cm-footer {
+        min-height: 42px;
+        padding-block: 4px;
+        margin-bottom: 3px;
+    }
+}
+
+@media (max-width: 700px) {
+    #cm-root.cm-classic-game .cm-textarea {
+        font-size: 16px !important;
+    }
+}
+
+@media (pointer: coarse) {
+    #cm-root.cm-classic-game .cm-icon-button,
+    #cm-root.cm-classic-game .cm-clear-button,
+    #cm-root.cm-classic-game .cm-save-button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}

@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-import { THEME_VALUES } from '../index.js';
+import { THEME_VALUES, normalizeSettings, parseBackupPayload } from '../index.js';
 
 const projectUrl = new URL('../', import.meta.url);
+const classicGames = ['galaga', 'pacman', 'bubble', 'mines', 'gameboy'];
 
 test('all CHARPAD selectors referenced by index.js exist in templates', async () => {
     const [source, panel, settings] = await Promise.all([
@@ -34,7 +35,7 @@ test('settings and CSS cover every declared theme', async () => {
     }
 });
 
-test('theme catalogue groups all 32 themes and special themes have local artwork', async () => {
+test('theme catalogue groups all 37 themes and special themes have local artwork', async () => {
     const [settings, panel, css] = await Promise.all([
         readFile(new URL('settings.html', projectUrl), 'utf8'),
         readFile(new URL('panel.html', projectUrl), 'utf8'),
@@ -60,10 +61,13 @@ test('theme catalogue groups all 32 themes and special themes have local artwork
         'fallout',
         'deadspace',
         'intothelight',
+        ...classicGames,
     ];
 
-    assert.equal(THEME_VALUES.length, 32);
-    for (const label of ['기본 테마', '마법·오컬트 세계', '카툰·픽셀 세계', '작전·연구소 세계', '폐허·미래 세계']) {
+    assert.equal(new Set(THEME_VALUES).size, 37);
+    const options = [...settings.matchAll(/<option value="([^"]+)"/gu)].map(([, value]) => value);
+    assert.deepEqual(options.sort(), [...THEME_VALUES].sort());
+    for (const label of ['기본 테마', '마법·오컬트 세계', '카툰·픽셀 세계', '작전·연구소 세계', '폐허·미래 세계', '고전 게임']) {
         assert.match(settings, new RegExp(`<optgroup label=["']${label}["']`));
     }
     for (const theme of specialThemes) {
@@ -95,13 +99,14 @@ test('vector theme artwork is embedded directly without SVG use references', asy
         'fallout',
         'deadspace',
         'intothelight',
+        ...classicGames,
     ];
 
     assert.doesNotMatch(panel, /<use\b/u);
     for (const theme of vectorThemes) {
         assert.match(
             panel,
-            new RegExp(`<svg class=["']cm-theme-symbol cm-symbol-${theme}["'][^>]*viewBox=["']0 0 100 100["'][^>]*><path`),
+            new RegExp(`<svg class=["']cm-theme-symbol cm-symbol-${theme}["'][^>]*viewBox=["']0 0 100 100["'][^>]*><(?:path|circle|rect)\\b`),
             `Artwork is not embedded for ${theme}`,
         );
         assert.equal(
@@ -110,6 +115,35 @@ test('vector theme artwork is embedded directly without SVG use references', asy
             `Artwork must be embedded in both launcher and header for ${theme}`,
         );
     }
+});
+
+test('classic game themes survive settings normalization and backup import with the same note', () => {
+    const key = 'avatar:player.png';
+    const text = 'ㄱ\n두 번째 줄';
+    for (const theme of classicGames) {
+        const data = normalizeSettings({ theme, notes: { [key]: { text } } });
+        assert.equal(data.theme, theme);
+        const restored = parseBackupPayload({ format: 'sillytavern-character-memo', data });
+        assert.equal(restored.theme, theme);
+        assert.equal(restored.notes[key].text, text);
+    }
+});
+
+test('Minesweeper keeps tiles outside the shared plain memo field', async () => {
+    const [panel, css] = await Promise.all([
+        readFile(new URL('panel.html', projectUrl), 'utf8'),
+        readFile(new URL('style.css', projectUrl), 'utf8'),
+    ]);
+    assert.equal(panel.match(/<textarea\b/gu)?.length, 1);
+    const frame = panel.match(/<div class="cm-mine-decor" aria-hidden="true">([\s\S]*?)<\/div>/u)?.[1];
+    assert.ok(frame);
+    assert.doesNotMatch(frame, /<textarea/u);
+    for (const side of ['top', 'left', 'right', 'bottom']) {
+        assert.ok(frame.includes(`cm-mine-${side}`));
+    }
+    assert.match(css, /data-theme="mines"\] \.cm-mine-decor\s*\{[^}]*pointer-events:\s*none/u);
+    assert.match(css, /data-theme="mines"\]\s*\{[^}]*--cm-editor:\s*#d5d5d5;/u);
+    assert.match(css, /data-theme="mines"\] \.cm-textarea\s*\{[^}]*background:\s*var\(--cm-editor\) !important;/u);
 });
 
 test('mockup-restored themes keep their defining artwork and Umbrella label', async () => {
