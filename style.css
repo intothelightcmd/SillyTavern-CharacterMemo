@@ -2061,14 +2061,17 @@
 }
 
 #cm-root[data-theme="powerpuff"] .cm-launcher {
-    border: 4px solid #151517;
-    color: #111113;
-    background: #ffffff;
-    overflow: hidden;
+    --cm-icon-color: #353d42;
+    --cm-icon-accent-a: #ed80aa;
+    --cm-icon-accent-b: #7bc8ed;
+    --cm-icon-accent-c: #83cd77;
+    border: 3px solid var(--cm-icon-color);
+    background: #fff;
 }
 
-#cm-root[data-theme="powerpuff"] .cm-launcher .cm-theme-symbol {
-    width: 43px;
+#cm-root[data-theme="powerpuff"] .cm-launcher .cm-theme-symbol,
+#cm-root[data-theme="rowdyruff"] .cm-launcher .cm-theme-symbol {
+    width: 36px;
     height: 36px;
 }
 
@@ -2264,10 +2267,13 @@
 }
 
 #cm-root[data-theme="rowdyruff"] .cm-launcher {
-    border: 4px solid #08090a;
+    --cm-icon-accent-a: #bf3442;
+    --cm-icon-accent-b: #3260ab;
+    --cm-icon-accent-c: #539740;
+    border: 3px solid #cdd1d1;
     border-radius: 0;
-    background: #111214;
-    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+    background: #212528;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
 }
 
 /* Plumbob */
@@ -2499,11 +2505,11 @@
 }
 
 #cm-root[data-theme="modernwarfare"] .cm-launcher {
-    border: 1px solid #7d846f;
+    --cm-icon-color: #d3cfaf;
+    border: 1px solid #777e73;
     border-radius: 0;
-    color: #d6c69e;
     background: #242a23;
-    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
 }
 
 /* HYDRA */
@@ -2814,10 +2820,10 @@
 }
 
 #cm-root[data-theme="deadspace"] .cm-launcher {
-    border: 2px solid #47777b;
+    --cm-icon-color: #79dce0;
+    border: 1px solid #536b6c;
     border-radius: 0;
-    color: #68dfe5;
-    background: #12191b;
+    background: #151a1c;
     clip-path: polygon(10px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 5px 100%, 0 calc(100% - 5px), 0 10px);
 }
 

@@ -104,17 +104,31 @@ test('vector theme artwork is embedded directly without SVG use references', asy
 
     assert.doesNotMatch(panel, /<use\b/u);
     for (const theme of vectorThemes) {
-        assert.match(
-            panel,
-            new RegExp(`<svg class=["']cm-theme-symbol cm-symbol-${theme}["'][^>]*viewBox=["']0 0 100 100["'][^>]*><(?:path|circle|rect)\\b`),
-            `Artwork is not embedded for ${theme}`,
-        );
+        const artwork = new RegExp(`<svg class=["']cm-theme-symbol cm-symbol-${theme}["'][^>]*viewBox=["']0 0 100 100["'][^>]*>\\s*<(?:path|circle|rect)\\b`, 'g');
         assert.equal(
-            [...panel.matchAll(new RegExp(`cm-symbol-${theme}`, 'g'))].length,
+            [...panel.matchAll(artwork)].length,
             2,
             `Artwork must be embedded in both launcher and header for ${theme}`,
         );
     }
+});
+
+test('the four restored launchers keep their own artwork when the panel is closed', async () => {
+    const panel = await readFile(new URL('panel.html', projectUrl), 'utf8');
+    const launcher = panel.match(/<button id="cm-launcher"[^>]*>([\s\S]*?)<\/button>/u)[1];
+    const symbols = new Map(
+        [...launcher.matchAll(/<svg class="cm-theme-symbol cm-symbol-([\w-]+)"[^>]*>([\s\S]*?)<\/svg>/gu)]
+            .map(([, theme, svg]) => [theme, svg]),
+    );
+
+    for (const theme of ['powerpuff', 'rowdyruff']) {
+        const accents = [...symbols.get(theme).matchAll(/class="cm-icon-accent-([abc])"/gu)];
+        assert.deepEqual(accents.map((match) => match[1]), ['a', 'b', 'c']);
+    }
+    assert.equal(symbols.get('powerpuff').match(/<ellipse class="cm-icon-main"/gu)?.length, 3);
+    assert.match(symbols.get('modernwarfare'), /<circle\b[^>]*fill="none"/u);
+    assert.match(symbols.get('deadspace'), /<path\b[^>]*fill="none"/u);
+    assert.match(symbols.get('deadspace'), /<circle class="cm-icon-accent-b"/u);
 });
 
 test('classic game themes survive settings normalization and backup import with the same note', () => {
