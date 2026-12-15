@@ -177,12 +177,6 @@
     fill: var(--cm-icon-highlight, #ffffff);
 }
 
-#cm-root .cm-icon-frame {
-    fill: var(--cm-icon-frame, #f1f3f3);
-    stroke: var(--cm-icon-frame-stroke, #aab0b2);
-    stroke-width: 2;
-}
-
 #cm-root .cm-theme-meta,
 #cm-root .cm-theme-meta-row {
     display: none;
@@ -2589,9 +2583,6 @@
     --cm-font: "Arial Narrow", Arial, sans-serif;
     --cm-subhead: #a11b26;
     --cm-icon-color: #c7202b;
-    --cm-icon-alt: #f4f7f7;
-    --cm-icon-frame: #f1f3f3;
-    --cm-icon-frame-stroke: #aab0b2;
 }
 
 #cm-root[data-theme="biohazard"] .cm-header {
@@ -2621,15 +2612,15 @@
 }
 
 #cm-root[data-theme="biohazard"] .cm-launcher {
-    border: 2px solid #89979c;
+    appearance: none;
+    border: 0;
     border-radius: 0;
-    color: #c7202b;
-    background: #eef2f3;
+    background: transparent;
 }
 
 #cm-root[data-theme="biohazard"] .cm-launcher .cm-theme-symbol {
-    width: 42px;
-    height: 42px;
+    width: 100%;
+    height: 100%;
 }
 
 /* Black Mesa */

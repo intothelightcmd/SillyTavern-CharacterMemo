@@ -169,9 +169,28 @@ test('mockup-restored themes keep their defining artwork and Umbrella label', as
 
     assert.match(settings, /<option value="biohazard">엄브렐라<\/option>/u);
     assert.match(panel, /cm-symbol-powerpuff[^>]*>[\s\S]*?<circle class="cm-icon-accent-a"/u);
-    assert.match(panel, /cm-symbol-biohazard[^>]*><path class="cm-icon-frame"/u);
     assert.match(css, /data-theme="pixel"\] \.cm-prism-strip\s*\{[^}]*display:\s*block/u);
-    assert.match(css, /data-theme="biohazard"\] \.cm-launcher\s*\{[^}]*border-radius:\s*0/u);
+});
+
+test('Umbrella uses the same red and white canopy in the header and transparent launcher', async () => {
+    const [panel, css] = await Promise.all([
+        readFile(new URL('panel.html', projectUrl), 'utf8'),
+        readFile(new URL('style.css', projectUrl), 'utf8'),
+    ]);
+    const symbol = /<svg class="cm-theme-symbol cm-symbol-biohazard"[^>]*>([\s\S]*?)<\/svg>/u;
+    const artwork = (markup) => markup.match(symbol)[1].replace(/\s+/gu, ' ').trim();
+    const launcher = artwork(panel.match(/<button id="cm-launcher"[^>]*>[\s\S]*?<\/button>/u)[0]);
+    const header = artwork(panel.match(/<header\b[\s\S]*?<\/header>/u)[0]);
+    assert.equal(launcher, header);
+    assert.match(launcher, /fill="#fff"/u);
+    assert.match(launcher, /fill="currentColor"/u);
+    assert.equal(launcher.match(/M50 50\b/gu)?.length, 4);
+    assert.doesNotMatch(launcher, /<circle\b|cm-icon-frame/u);
+
+    const button = css.match(/data-theme="biohazard"\] \.cm-launcher\s*\{([^}]*)\}/u)[1];
+    assert.match(button, /background:\s*transparent;/u);
+    assert.match(button, /border:\s*0;/u);
+    assert.doesNotMatch(button, /clip-path:|(?:width|height):/u);
 });
 
 test('Rowdyruff matches the approved restrained dossier mockup', async () => {
